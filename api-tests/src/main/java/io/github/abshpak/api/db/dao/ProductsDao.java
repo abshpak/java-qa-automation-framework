@@ -1,6 +1,7 @@
 package io.github.abshpak.api.db.dao;
 
 import io.github.abshpak.api.db.entities.ProductEntity;
+import io.qameta.allure.Step;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.support.DataAccessUtils;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -21,6 +22,7 @@ public class ProductsDao {
 
     private final JdbcTemplate jdbcTemplate;
 
+    @Step("[db] Найти товар по id = {id}")
     public Optional<ProductEntity> findById(String id) {
         var rows = jdbcTemplate.query(FIND_BY_ID_SQL, ROW_MAPPER, id);
         return Optional.ofNullable(DataAccessUtils.singleResult(rows));

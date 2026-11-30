@@ -1,6 +1,7 @@
 package io.github.abshpak.api.raw;
 
 import io.github.abshpak.api.spec.ToolshopSpecProvider;
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import lombok.RequiredArgsConstructor;
 
@@ -13,6 +14,7 @@ public class ProductsApiRaw {
 
     private final ToolshopSpecProvider spec;
 
+    @Step("[api] Отправить запрос GET " + PRODUCTS_PATH)
     public Response getProductsRequest() {
         return given()
                 .spec(spec.request())
