@@ -16,6 +16,8 @@ public interface ProjectConfig extends Config {
     String DB_URL_KEY = "db.url";
     String DB_USERNAME_KEY = "db.username";
     String DB_PASSWORD_KEY = "db.password";
+    String CUSTOMER_EMAIL_KEY = "customer.email";
+    String CUSTOMER_PASSWORD_KEY = "customer.password";
 
     @Key(API_BASE_URL_KEY)
     String apiBaseUrl();
@@ -35,4 +37,10 @@ public interface ProjectConfig extends Config {
 
     @Key(DB_PASSWORD_KEY)
     String dbPassword();
+
+    @Key(CUSTOMER_EMAIL_KEY)
+    String customerEmail();
+
+    @Key(CUSTOMER_PASSWORD_KEY)
+    String customerPassword();
 }

@@ -1,4 +1,31 @@
 package io.github.abshpak.api.data;
 
-public class UsersTestData {
+import io.github.abshpak.api.dto.LoginRequestDto;
+import io.github.abshpak.core.config.ProjectConfig;
+import org.aeonbits.owner.ConfigCache;
+
+import java.util.UUID;
+
+public final class UsersTestData {
+
+    private static final String UNKNOWN_EMAIL_TEMPLATE = "unknown-%s@example.com";
+    private static final String UNKNOWN_PASSWORD = "wrong-password";
+
+    private UsersTestData() {
+    }
+
+    public static LoginRequestDto registeredCustomer() {
+        var config = ConfigCache.getOrCreate(ProjectConfig.class);
+        return LoginRequestDto.builder()
+                .email(config.customerEmail())
+                .password(config.customerPassword())
+                .build();
+    }
+
+    public static LoginRequestDto unknownUser() {
+        return LoginRequestDto.builder()
+                .email(UNKNOWN_EMAIL_TEMPLATE.formatted(UUID.randomUUID()))
+                .password(UNKNOWN_PASSWORD)
+                .build();
+    }
 }

@@ -6,6 +6,7 @@ public final class Features {
     public static final String API_CLIENT = "API-клиент";
     public static final String DATABASE = "База данных";
     public static final String LEARNING = "Учебные примеры";
+    public static final String AUTH = "Авторизация";
 
     private Features() {
     }
