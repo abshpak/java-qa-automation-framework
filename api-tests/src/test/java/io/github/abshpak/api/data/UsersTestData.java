@@ -22,6 +22,15 @@ public final class UsersTestData {
                 .build();
     }
 
+
+    public static LoginRequestDto registeredAdmin() {
+        var config = ConfigCache.getOrCreate(ProjectConfig.class);
+        return LoginRequestDto.builder()
+                .email(config.adminEmail())
+                .password(config.adminPassword())
+                .build();
+    }
+
     public static LoginRequestDto unknownUser() {
         return LoginRequestDto.builder()
                 .email(UNKNOWN_EMAIL_TEMPLATE.formatted(UUID.randomUUID()))

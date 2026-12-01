@@ -1,8 +1,10 @@
 package io.github.abshpak.api.services;
 
+import io.github.abshpak.api.clients.BrandsApiClient;
 import io.github.abshpak.api.clients.ProductsApiClient;
 import io.github.abshpak.api.clients.UsersApiClient;
 import io.github.abshpak.api.db.repositories.ToolshopRepository;
+import io.github.abshpak.api.raw.BrandsApiRaw;
 import io.github.abshpak.api.raw.ProductsApiRaw;
 import io.github.abshpak.api.raw.UsersApiRaw;
 import io.github.abshpak.api.spec.ApiSettings;
@@ -16,6 +18,7 @@ public class ToolshopService {
     private final ToolshopSpecProvider spec;
     private final ProductsApiClient products;
     private final UsersApiClient users;
+    private final BrandsApiClient brands;
     private ToolshopRepository db;
 
     public ToolshopService() {
@@ -31,6 +34,7 @@ public class ToolshopService {
         this.spec = spec;
         this.products = new ProductsApiClient(new ProductsApiRaw(spec));
         this.users = new UsersApiClient(new UsersApiRaw(spec));
+        this.brands = new BrandsApiClient(new BrandsApiRaw(spec));
     }
 
     public ToolshopService withToken(String token) {
@@ -43,6 +47,10 @@ public class ToolshopService {
 
     public UsersApiClient users() {
         return users;
+    }
+
+    public BrandsApiClient brands() {
+        return brands;
     }
 
     public ToolshopRepository db() {

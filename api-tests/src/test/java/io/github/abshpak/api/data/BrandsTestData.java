@@ -1,0 +1,23 @@
+package io.github.abshpak.api.data;
+
+import io.github.abshpak.api.dto.BrandRequestDto;
+
+import java.util.UUID;
+
+public final class BrandsTestData {
+
+    private static final String NAME_PREFIX = "Test Brand ";
+    private static final String SLUG_PREFIX = "test-brand-";
+    private static final int SUFFIX_LENGTH = 8;
+
+    private BrandsTestData() {
+    }
+
+    public static BrandRequestDto uniqueBrand() {
+        var suffix = UUID.randomUUID().toString().substring(0, SUFFIX_LENGTH);
+        return BrandRequestDto.builder()
+                .name(NAME_PREFIX + suffix)
+                .slug(SLUG_PREFIX + suffix)
+                .build();
+    }
+}

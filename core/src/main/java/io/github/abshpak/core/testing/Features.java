@@ -7,6 +7,7 @@ public final class Features {
     public static final String DATABASE = "База данных";
     public static final String LEARNING = "Учебные примеры";
     public static final String AUTH = "Авторизация";
+    public static final String BRANDS = "Бренды";
 
     private Features() {
     }
