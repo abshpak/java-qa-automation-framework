@@ -37,7 +37,7 @@ import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 @Tag(STUB)
-@Testcontainers(disabledWithoutDocker = true)
+@Testcontainers
 @Feature(API_CLIENT)
 class ProductsApiClientContainerTests {
 

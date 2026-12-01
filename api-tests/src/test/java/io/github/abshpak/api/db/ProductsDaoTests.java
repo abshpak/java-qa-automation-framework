@@ -19,7 +19,7 @@ import static io.github.abshpak.core.testing.Tags.DB;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Tag(DB)
-@Testcontainers(disabledWithoutDocker = true)
+@Testcontainers
 @Feature(DATABASE)
 class ProductsDaoTests {
 
