@@ -39,6 +39,8 @@
         <allure.version>3.1.1</allure.version>
         <allure-maven.version>3.1.0</allure-maven.version>
         <aspectj.version>1.9.25.1</aspectj.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <logback.version>1.6.3</logback.version>
 
         <!-- Plugins -->
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
@@ -96,6 +98,18 @@
                 <version>${allure.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-bom</artifactId>
+                <version>${slf4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>${logback.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.wiremock</groupId>
