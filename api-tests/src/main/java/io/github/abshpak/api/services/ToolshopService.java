@@ -3,6 +3,7 @@ package io.github.abshpak.api.services;
 import io.github.abshpak.api.clients.BrandsApiClient;
 import io.github.abshpak.api.clients.ProductsApiClient;
 import io.github.abshpak.api.clients.UsersApiClient;
+import io.github.abshpak.api.db.DbSettings;
 import io.github.abshpak.api.db.repositories.ToolshopRepository;
 import io.github.abshpak.api.raw.BrandsApiRaw;
 import io.github.abshpak.api.raw.ProductsApiRaw;
@@ -55,7 +56,7 @@ public class ToolshopService {
 
     public ToolshopRepository db() {
         if (db == null) {
-            db = new ToolshopRepository(config);
+            db = new ToolshopRepository(DbSettings.from(config));
         }
         return db;
     }

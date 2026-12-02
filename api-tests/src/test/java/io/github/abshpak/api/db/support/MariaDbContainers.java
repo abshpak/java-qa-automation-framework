@@ -1,9 +1,8 @@
 package io.github.abshpak.api.db.support;
 
+import io.github.abshpak.api.db.DbSettings;
 import io.github.abshpak.core.config.ContainersConfig;
 import org.aeonbits.owner.ConfigFactory;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.testcontainers.mariadb.MariaDBContainer;
 
 public final class MariaDbContainers {
@@ -22,11 +21,7 @@ public final class MariaDbContainers {
                 .withUrlParam(URL_PARAM_SSL_MODE, SSL_MODE_DISABLED);
     }
 
-    public static JdbcTemplate jdbcTemplate(MariaDBContainer container) {
-        var dataSource = new DriverManagerDataSource(
-                container.getJdbcUrl(),
-                container.getUsername(),
-                container.getPassword());
-        return new JdbcTemplate(dataSource);
+    public static DbSettings dbSettings(MariaDBContainer container) {
+        return new DbSettings(container.getJdbcUrl(), container.getUsername(), container.getPassword());
     }
 }

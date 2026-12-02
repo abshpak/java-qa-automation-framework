@@ -1,6 +1,7 @@
 package io.github.abshpak.api.db;
 
 import io.github.abshpak.api.db.dao.ProductsDao;
+import io.github.abshpak.api.db.repositories.ToolshopRepository;
 import io.github.abshpak.api.db.support.MariaDbContainers;
 import io.github.abshpak.api.db.support.SeedProduct;
 import io.qameta.allure.Feature;
@@ -32,9 +33,9 @@ class ProductsDaoTests {
 
     @BeforeAll
     static void prepareDatabase() {
-        var jdbcTemplate = MariaDbContainers.jdbcTemplate(MARIADB);
-        SeedProduct.insertAll(jdbcTemplate);
-        productsDao = new ProductsDao(jdbcTemplate);
+        var settings = MariaDbContainers.dbSettings(MARIADB);
+        SeedProduct.insertAll(JdbcTemplates.create(settings));
+        productsDao = new ToolshopRepository(settings).products();
     }
 
     @ParameterizedTest(name = "{0}")
