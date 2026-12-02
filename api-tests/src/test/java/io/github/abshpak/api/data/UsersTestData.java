@@ -6,6 +6,12 @@ import org.aeonbits.owner.ConfigCache;
 
 import java.util.UUID;
 
+/**
+ * Login credentials for tests.
+ * <p>
+ * Registered users come from environment settings. {@link #unknownUser()} returns
+ * a new random email on every call, so negative login tests never lock real accounts.
+ */
 public final class UsersTestData {
 
     private static final String UNKNOWN_EMAIL_TEMPLATE = "unknown-%s@example.com";

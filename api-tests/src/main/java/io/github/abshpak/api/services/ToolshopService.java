@@ -13,6 +13,12 @@ import io.github.abshpak.api.spec.ToolshopSpecProvider;
 import io.github.abshpak.core.config.ProjectConfig;
 import org.aeonbits.owner.ConfigFactory;
 
+/**
+ * Entry point to the Toolshop API and database for tests.
+ * <p>
+ * An instance is immutable: {@link #withToken(String)} returns a new service
+ * whose clients send the token, while the original stays anonymous.
+ */
 public class ToolshopService {
 
     private final ProjectConfig config;
@@ -38,6 +44,10 @@ public class ToolshopService {
         this.brands = new BrandsApiClient(new BrandsApiRaw(spec));
     }
 
+    /**
+     * Returns a copy of this service whose API clients send
+     * {@code Authorization: Bearer <token>} with every request.
+     */
     public ToolshopService withToken(String token) {
         return new ToolshopService(config, spec.withToken(token));
     }
@@ -54,6 +64,11 @@ public class ToolshopService {
         return brands;
     }
 
+    /**
+     * Returns the repository for the Toolshop database. The connection is created
+     * lazily on the first call, so environments without database access
+     * (such as {@code public}) never try to connect.
+     */
     public ToolshopRepository db() {
         if (db == null) {
             db = new ToolshopRepository(DbSettings.from(config));

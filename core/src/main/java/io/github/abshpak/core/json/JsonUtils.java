@@ -5,6 +5,13 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 
+/**
+ * JSON conversion helpers based on Jackson.
+ * <p>
+ * Unknown properties are ignored when reading, so a response with extra fields
+ * does not break deserialization. Conversion errors are rethrown as
+ * {@link IllegalStateException} with the offending value in the message.
+ */
 public final class JsonUtils {
 
     private static final ObjectMapper MAPPER = JsonMapper.builder()

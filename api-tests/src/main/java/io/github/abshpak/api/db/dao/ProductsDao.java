@@ -22,6 +22,11 @@ public class ProductsDao {
 
     private final JdbcTemplate jdbcTemplate;
 
+    /**
+     * Finds a product by id.
+     *
+     * @return the product, or an empty {@link Optional} if there is no such id
+     */
     @Step("[db] Найти товар по id = {id}")
     public Optional<ProductEntity> findById(String id) {
         var rows = jdbcTemplate.query(FIND_BY_ID_SQL, ROW_MAPPER, id);

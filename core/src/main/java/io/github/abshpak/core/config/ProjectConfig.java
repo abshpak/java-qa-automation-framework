@@ -2,6 +2,14 @@ package io.github.abshpak.core.config;
 
 import org.aeonbits.owner.Config;
 
+/**
+ * Project settings for the selected test environment.
+ * <p>
+ * Sources are merged in priority order: JVM system properties first
+ * (e.g. {@code -Dapi.base.url=...}), then {@code config/<env>.properties},
+ * where {@code env} comes from the {@code -Denv} system property.
+ * A value passed on the command line therefore always wins over the file.
+ */
 @Config.LoadPolicy(Config.LoadType.MERGE)
 @Config.Sources({
         "system:properties",

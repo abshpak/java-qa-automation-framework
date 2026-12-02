@@ -13,6 +13,15 @@ import java.util.Optional;
 import static io.restassured.config.HttpClientConfig.httpClientConfig;
 import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 
+/**
+ * Builds the shared REST Assured request specification for the Toolshop API.
+ * <p>
+ * Settings live in the specification rather than in global {@code RestAssured}
+ * state: the base URL and timeouts come from {@link ApiSettings}, request and
+ * response are printed to the console only when a validation fails, and every
+ * exchange is attached to the Allure report with secrets masked by
+ * {@link MaskingAllureFilter}.
+ */
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public class ToolshopSpecProvider {
 

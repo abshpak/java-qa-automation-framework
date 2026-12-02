@@ -8,6 +8,10 @@ import com.fasterxml.jackson.databind.node.TextNode;
 import java.util.Optional;
 import java.util.Set;
 
+/**
+ * Masks values of sensitive fields in JSON text, such as passwords and tokens,
+ * before HTTP bodies are written to test reports.
+ */
 public final class JsonMasker {
 
     public static final String MASKED_VALUE = "***";
@@ -17,6 +21,15 @@ public final class JsonMasker {
     private JsonMasker() {
     }
 
+    /**
+     * Replaces values of the given fields with {@link #MASKED_VALUE} at any nesting
+     * level, including objects inside arrays.
+     *
+     * @param body            JSON text; text that is not JSON is returned unchanged
+     * @param sensitiveFields exact field names to mask
+     * @return masked pretty-printed JSON, the original text if it is not JSON,
+     * or {@code null} if {@code body} is {@code null}
+     */
     public static String mask(String body, Set<String> sensitiveFields) {
         return Optional.ofNullable(body)
                 .map(value -> maskJsonOrKeep(value, sensitiveFields))

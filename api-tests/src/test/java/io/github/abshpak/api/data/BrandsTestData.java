@@ -4,6 +4,12 @@ import io.github.abshpak.api.dto.BrandRequestDto;
 
 import java.util.UUID;
 
+/**
+ * Brand data for tests.
+ * <p>
+ * Every call returns a brand with a unique name and slug, so tests do not collide
+ * with each other or with leftovers from previous runs.
+ */
 public final class BrandsTestData {
 
     private static final String NAME_PREFIX = "Test Brand ";
@@ -15,9 +21,6 @@ public final class BrandsTestData {
 
     public static BrandRequestDto uniqueBrand() {
         var suffix = UUID.randomUUID().toString().substring(0, SUFFIX_LENGTH);
-        return BrandRequestDto.builder()
-                .name(NAME_PREFIX + suffix)
-                .slug(SLUG_PREFIX + suffix)
-                .build();
+        return BrandRequestDto.builder().name(NAME_PREFIX + suffix).slug(SLUG_PREFIX + suffix).build();
     }
 }

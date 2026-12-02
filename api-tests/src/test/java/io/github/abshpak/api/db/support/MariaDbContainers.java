@@ -5,6 +5,10 @@ import io.github.abshpak.core.config.ContainersConfig;
 import org.aeonbits.owner.ConfigFactory;
 import org.testcontainers.mariadb.MariaDBContainer;
 
+/**
+ * Factory for a disposable MariaDB container with the products schema,
+ * plus the settings needed to connect to it.
+ */
 public final class MariaDbContainers {
 
     private static final String SCHEMA_SCRIPT = "db/products-schema.sql";

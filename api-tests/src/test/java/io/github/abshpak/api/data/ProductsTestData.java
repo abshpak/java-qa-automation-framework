@@ -6,6 +6,9 @@ import io.github.abshpak.api.dto.ProductsPageDto;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * Product data for stubbed responses and shared constants of the products API.
+ */
 public final class ProductsTestData {
 
     public static final int FIRST_PAGE = 1;

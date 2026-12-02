@@ -9,6 +9,12 @@ import org.testcontainers.utility.DockerImageName;
 
 import static org.springframework.http.HttpStatus.OK;
 
+/**
+ * Factory for a WireMock server running in Docker.
+ * <p>
+ * The container counts as ready only when the WireMock admin API responds,
+ * not merely when the process has started.
+ */
 public final class WireMockContainers {
 
     private static final int WIREMOCK_PORT = 8080;

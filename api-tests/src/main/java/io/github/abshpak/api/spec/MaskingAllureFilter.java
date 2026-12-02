@@ -22,6 +22,14 @@ import java.util.Set;
 
 import static java.util.function.Predicate.not;
 
+/**
+ * REST Assured filter that attaches each request and response to the Allure report
+ * as an "HTTP exchange" with secrets masked.
+ * <p>
+ * The built-in {@code AllureRestAssured} filter can redact headers but not body
+ * fields, so this filter writes the same {@code application/vnd.allure.http+json}
+ * attachment itself. Only the report copy is masked; the real request is sent as is.
+ */
 public class MaskingAllureFilter implements Filter {
 
     private static final String ATTACHMENT_NAME = "HTTP exchange";
