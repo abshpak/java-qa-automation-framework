@@ -21,6 +21,9 @@ public final class BrandsTestData {
 
     public static BrandRequestDto uniqueBrand() {
         var suffix = UUID.randomUUID().toString().substring(0, SUFFIX_LENGTH);
-        return BrandRequestDto.builder().name(NAME_PREFIX + suffix).slug(SLUG_PREFIX + suffix).build();
+        return BrandRequestDto.builder()
+                .name(NAME_PREFIX + suffix)
+                .slug(SLUG_PREFIX + suffix)
+                .build();
     }
 }
