@@ -47,6 +47,8 @@
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
         <versions-maven-plugin.version>2.25.1</versions-maven-plugin.version>
+        <!-- Test selection: by default everything except learning examples (= regression) -->
+        <excludedGroups>learning</excludedGroups>
     </properties>
 
     <dependencyManagement>
@@ -214,4 +216,15 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Fast check that the environment is alive: mvn verify -Psmoke -->
+        <profile>
+            <id>smoke</id>
+            <properties>
+                <groups>smoke</groups>
+            </properties>
+        </profile>
+    </profiles>
+
 </project>

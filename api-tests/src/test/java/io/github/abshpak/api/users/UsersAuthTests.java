@@ -3,11 +3,13 @@ package io.github.abshpak.api.users;
 import io.github.abshpak.api.BaseApiTest;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.github.abshpak.api.data.UsersTestData.registeredCustomer;
 import static io.github.abshpak.api.data.UsersTestData.unknownUser;
 import static io.github.abshpak.core.testing.Features.AUTH;
+import static io.github.abshpak.core.testing.Tags.SMOKE;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature(AUTH)
@@ -17,6 +19,7 @@ class UsersAuthTests extends BaseApiTest {
 
     @Test
     @DisplayName("Покупатель входит и получает Bearer-токен")
+    @Tag(SMOKE)
     void shouldReturnBearerTokenWhenCustomerLogsIn() {
         // Arrange
         var credentials = registeredCustomer();
@@ -32,6 +35,7 @@ class UsersAuthTests extends BaseApiTest {
 
     @Test
     @DisplayName("С токеном возвращается профиль вошедшего покупателя")
+    @Tag(SMOKE)
     void shouldReturnCurrentUserWhenRequestHasValidToken() {
         // Arrange
         var credentials = registeredCustomer();

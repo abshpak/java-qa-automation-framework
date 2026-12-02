@@ -5,6 +5,7 @@ public final class Tags {
     public static final String DB = "db";
     public static final String LEARNING = "learning";
     public static final String STUB = "stub";
+    public static final String SMOKE = "smoke";
 
     private Tags() {
     }

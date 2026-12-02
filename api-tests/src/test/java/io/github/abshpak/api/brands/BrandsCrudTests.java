@@ -6,6 +6,7 @@ import io.github.abshpak.api.dto.BrandRequestDto;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ import java.util.List;
 
 import static io.github.abshpak.api.data.BrandsTestData.uniqueBrand;
 import static io.github.abshpak.core.testing.Features.BRANDS;
+import static io.github.abshpak.core.testing.Tags.SMOKE;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature(BRANDS)
@@ -28,6 +30,7 @@ class BrandsCrudTests extends BaseApiTest {
 
     @Test
     @DisplayName("Созданный бренд доступен по id с теми же данными")
+    @Tag(SMOKE)
     void shouldReturnCreatedBrandWhenRequestedById() {
         // Arrange
         var request = uniqueBrand();
