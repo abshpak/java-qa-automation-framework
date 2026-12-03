@@ -21,7 +21,7 @@ jobs:
     env:
       TOOLSHOP_REPO: https://github.com/testsmith-io/practice-software-testing.git
       TOOLSHOP_REF: ae7caecb811dd8952c09d997e69be7cb946ecd44
-      COMPOSE_FILE: toolshop/docker-compose.prod.yml
+      COMPOSE_FILE: toolshop/docker-compose.prod.yml:ci/toolshop-images.yml
 
     steps:
       - name: Check out the framework
@@ -69,4 +69,6 @@ jobs:
 
       - name: Show Toolshop logs
         if: failure()
-        run: docker compose logs --tail=200
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=200
