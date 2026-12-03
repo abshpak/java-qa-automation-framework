@@ -41,6 +41,12 @@ jobs:
           git -C toolshop fetch --depth 1 origin "$TOOLSHOP_REF"
           git -C toolshop checkout FETCH_HEAD
 
+      - name: Enable ARM64 emulation
+        # The upstream Toolshop web image is published for linux/arm64 only.
+        # Docker Desktop emulates it silently; GitHub runners need QEMU registered explicitly.
+        run:
+          docker run --privileged --rm tonistiigi/binfmt --install arm64
+
       - name: Start Toolshop stand
         run: docker compose up -d mariadb laravel-api web
 
