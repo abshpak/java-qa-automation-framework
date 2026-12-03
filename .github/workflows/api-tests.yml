@@ -44,8 +44,7 @@ jobs:
       - name: Enable ARM64 emulation
         # The upstream Toolshop web image is published for linux/arm64 only.
         # Docker Desktop emulates it silently; GitHub runners need QEMU registered explicitly.
-        run:
-          docker run --privileged --rm tonistiigi/binfmt --install arm64
+        run: docker run --privileged --rm tonistiigi/binfmt --install arm64
 
       - name: Start Toolshop stand
         run: docker compose up -d mariadb laravel-api web
@@ -73,8 +72,40 @@ jobs:
           path: api-tests/target/allure-results
           retention-days: 14
 
+      - name: Generate Allure report
+        id: allure
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        run: |
+          ./mvnw -B -ntp -pl api-tests allure:report
+          index=$(find api-tests/target/site -maxdepth 2 -name index.html | head -n 1)
+          [ -n "$index" ] || { echo "Allure report index.html not found"; exit 1; }
+          echo "dir=$(dirname "$index")" >> "$GITHUB_OUTPUT"
+
+      - name: Upload report for GitHub Pages
+        if: ${{ steps.allure.outcome == 'success' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path:
+            ${{ steps.allure.outputs.dir }}
+
       - name: Show Toolshop logs
         if: failure()
         run: |
           docker compose ps -a
           docker compose logs --tail=200
+
+  publish-report:
+    needs: api-tests
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy report to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
