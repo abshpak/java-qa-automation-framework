@@ -22,6 +22,9 @@ public abstract class BaseUiTest {
 
     private static final String BROWSER_SIZE = "1920x1080";
     private static final String ALLURE_LISTENER = "AllureSelenide";
+    // Selenide defaults to Gradle's build/ folder; keep its files under Maven's target/
+    private static final String SELENIDE_REPORTS_FOLDER = "target/selenide-reports";
+    private static final String SELENIDE_DOWNLOADS_FOLDER = "target/selenide-downloads";
 
     @BeforeAll
     static void configureBrowser() {
@@ -29,6 +32,8 @@ public abstract class BaseUiTest {
         Configuration.baseUrl = config.uiBaseUrl();
         Configuration.timeout = Duration.ofSeconds(config.timeoutSeconds()).toMillis();
         Configuration.browserSize = BROWSER_SIZE;
+        Configuration.reportsFolder = SELENIDE_REPORTS_FOLDER;
+        Configuration.downloadsFolder = SELENIDE_DOWNLOADS_FOLDER;
         SelenideLogger.addListener(ALLURE_LISTENER, new AllureSelenide()
                 .screenshots(true)
                 .savePageSource(true));

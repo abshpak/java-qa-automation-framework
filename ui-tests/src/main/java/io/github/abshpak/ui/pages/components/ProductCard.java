@@ -31,7 +31,7 @@ public class ProductCard {
         return Prices.parse(root.$(PRICE).shouldHave(NON_BLANK_TEXT).getText());
     }
 
-    @Step("[ui] Открыть личный кабинет")
+    @Step("[ui] Открыть страницу товара из каталога")
     public ProductPage open() {
         root.click();
         return new ProductPage();
