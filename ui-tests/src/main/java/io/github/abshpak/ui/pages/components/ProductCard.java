@@ -3,6 +3,7 @@ package io.github.abshpak.ui.pages.components;
 import com.codeborne.selenide.SelenideElement;
 import io.github.abshpak.ui.pages.Prices;
 import io.github.abshpak.ui.pages.ProductPage;
+import io.qameta.allure.Step;
 
 import java.math.BigDecimal;
 
@@ -30,6 +31,7 @@ public class ProductCard {
         return Prices.parse(root.$(PRICE).shouldHave(NON_BLANK_TEXT).getText());
     }
 
+    @Step("[ui] Открыть личный кабинет")
     public ProductPage open() {
         root.click();
         return new ProductPage();

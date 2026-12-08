@@ -8,6 +8,7 @@ public final class Features {
     public static final String LEARNING = "Учебные примеры";
     public static final String AUTH = "Авторизация";
     public static final String BRANDS = "Бренды";
+    public static final String CART = "Корзина";
 
     private Features() {
     }

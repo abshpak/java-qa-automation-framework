@@ -2,7 +2,9 @@ package io.github.abshpak.ui;
 
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.logevents.SelenideLogger;
 import io.github.abshpak.core.config.ProjectConfig;
+import io.qameta.allure.selenide.AllureSelenide;
 import org.aeonbits.owner.ConfigCache;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -19,6 +21,7 @@ import java.time.Duration;
 public abstract class BaseUiTest {
 
     private static final String BROWSER_SIZE = "1920x1080";
+    private static final String ALLURE_LISTENER = "AllureSelenide";
 
     @BeforeAll
     static void configureBrowser() {
@@ -26,6 +29,9 @@ public abstract class BaseUiTest {
         Configuration.baseUrl = config.uiBaseUrl();
         Configuration.timeout = Duration.ofSeconds(config.timeoutSeconds()).toMillis();
         Configuration.browserSize = BROWSER_SIZE;
+        SelenideLogger.addListener(ALLURE_LISTENER, new AllureSelenide()
+                .screenshots(true)
+                .savePageSource(true));
     }
 
     @AfterEach

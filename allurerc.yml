@@ -1,0 +1,7 @@
+# Allure 3 report settings, shared by all modules (see allure-maven configPath in the root pom.xml).
+# By default Allure groups tests by suites, which for JUnit means packages and classes.
+plugins:
+  awesome:
+    options:
+      groupBy:
+        - feature

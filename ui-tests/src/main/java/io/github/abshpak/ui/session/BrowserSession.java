@@ -2,6 +2,7 @@ package io.github.abshpak.ui.session;
 
 import io.github.abshpak.api.dto.LoginRequestDto;
 import io.github.abshpak.api.services.ToolshopService;
+import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Selenide.localStorage;
 import static com.codeborne.selenide.Selenide.open;
@@ -21,6 +22,7 @@ public final class BrowserSession {
     private BrowserSession() {
     }
 
+    @Step("[ui] Войти через API как {credentials.email} и передать токен в браузер")
     public static void loginAs(LoginRequestDto credentials) {
         var token = new ToolshopService().users().login(credentials).getAccessToken();
         open(START_PAGE);

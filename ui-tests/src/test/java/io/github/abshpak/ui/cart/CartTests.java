@@ -2,9 +2,13 @@ package io.github.abshpak.ui.cart;
 
 import io.github.abshpak.ui.BaseUiTest;
 import io.github.abshpak.ui.pages.HomePage;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static io.github.abshpak.core.testing.Features.CART;
+
+@Feature(CART)
 class CartTests extends BaseUiTest {
 
     private static final int FIRST_CARD = 0;

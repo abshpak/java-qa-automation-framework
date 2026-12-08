@@ -6,13 +6,16 @@ import io.github.abshpak.ui.BaseUiTest;
 import io.github.abshpak.ui.pages.AccountPage;
 import io.github.abshpak.ui.pages.LoginPage;
 import io.github.abshpak.ui.session.BrowserSession;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static io.github.abshpak.api.data.UsersTestData.registeredCustomer;
 import static io.github.abshpak.api.data.UsersTestData.unknownUser;
+import static io.github.abshpak.core.testing.Features.AUTH;
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Feature(AUTH)
 class LoginTests extends BaseUiTest {
 
     private static final String INVALID_CREDENTIALS_MESSAGE = "Invalid email or password";

@@ -1,5 +1,7 @@
 package io.github.abshpak.ui.pages;
 
+import io.qameta.allure.Step;
+
 import java.math.BigDecimal;
 
 import static com.codeborne.selenide.Selenide.$;
@@ -24,6 +26,7 @@ public class ProductPage extends BasePage {
         return Prices.parse($(UNIT_PRICE).shouldHave(NON_BLANK_TEXT).getText());
     }
 
+    @Step("[ui] Добавить товар в корзину")
     public ProductPage addToCart() {
         $(ADD_TO_CART).click();
         return this;
