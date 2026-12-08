@@ -1,0 +1,25 @@
+package io.github.abshpak.ui.pages;
+
+import static com.codeborne.selenide.Condition.exactText;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+/**
+ * Customer account overview, available only when signed in.
+ */
+public class AccountPage extends BasePage {
+
+    private static final String PATH = "/account";
+    private static final String PAGE_TITLE = "[data-test='page-title']";
+    private static final String TITLE_TEXT = "My account";
+
+    public AccountPage openPage() {
+        open(PATH);
+        return this;
+    }
+
+    public AccountPage shouldBeOpened() {
+        $(PAGE_TITLE).shouldHave(exactText(TITLE_TEXT));
+        return this;
+    }
+}

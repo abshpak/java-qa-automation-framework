@@ -8,12 +8,13 @@ import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
 /**
  * Product details page.
  */
-public class ProductPage {
+public class ProductPage extends BasePage {
 
     // h1: the catalog cards use the same data-test on h5, which may still be
     // in the DOM right after navigation
     private static final String PRODUCT_NAME = "h1[data-test='product-name']";
     private static final String UNIT_PRICE = "[data-test='unit-price']";
+    private static final String ADD_TO_CART = "[data-test='add-to-cart']";
 
     public String name() {
         return $(PRODUCT_NAME).shouldHave(NON_BLANK_TEXT).getText();
@@ -21,5 +22,10 @@ public class ProductPage {
 
     public BigDecimal unitPrice() {
         return Prices.parse($(UNIT_PRICE).shouldHave(NON_BLANK_TEXT).getText());
+    }
+
+    public ProductPage addToCart() {
+        $(ADD_TO_CART).click();
+        return this;
     }
 }
