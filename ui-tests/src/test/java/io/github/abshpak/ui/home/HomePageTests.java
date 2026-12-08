@@ -7,13 +7,11 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
-import static com.codeborne.selenide.Condition.matchText;
 import static io.github.abshpak.core.testing.Tags.SMOKE;
+import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
 
 @Tag(SMOKE)
 class HomePageTests extends BaseUiTest {
-
-    private static final String NON_BLANK_TEXT = "\\S";
 
     @Test
     @DisplayName("Главная страница показывает каталог товаров с названиями")
@@ -25,6 +23,6 @@ class HomePageTests extends BaseUiTest {
         homePage.productNames()
                 .shouldHave(sizeGreaterThan(0))
                 .first()
-                .shouldHave(matchText(NON_BLANK_TEXT));
+                .shouldHave(NON_BLANK_TEXT);
     }
 }

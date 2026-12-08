@@ -1,0 +1,25 @@
+package io.github.abshpak.ui.pages;
+
+import java.math.BigDecimal;
+
+import static com.codeborne.selenide.Selenide.$;
+import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
+
+/**
+ * Product details page.
+ */
+public class ProductPage {
+
+    // h1: the catalog cards use the same data-test on h5, which may still be
+    // in the DOM right after navigation
+    private static final String PRODUCT_NAME = "h1[data-test='product-name']";
+    private static final String UNIT_PRICE = "[data-test='unit-price']";
+
+    public String name() {
+        return $(PRODUCT_NAME).shouldHave(NON_BLANK_TEXT).getText();
+    }
+
+    public BigDecimal unitPrice() {
+        return Prices.parse($(UNIT_PRICE).shouldHave(NON_BLANK_TEXT).getText());
+    }
+}
