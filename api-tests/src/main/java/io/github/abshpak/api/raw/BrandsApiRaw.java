@@ -25,6 +25,14 @@ public class BrandsApiRaw {
                 .post(BRANDS_PATH);
     }
 
+    @Step("[api] Отправить запрос GET " + BRANDS_PATH)
+    public Response getBrandsRequest() {
+        return given()
+                .spec(spec.request())
+                .when()
+                .get(BRANDS_PATH);
+    }
+
     @Step("[api] Отправить запрос GET " + BRAND_BY_ID_PATH)
     public Response getBrandRequest(String brandId) {
         return given()

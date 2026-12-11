@@ -1,10 +1,12 @@
 package io.github.abshpak.api.brands;
 
 import io.github.abshpak.api.BaseApiTest;
+import io.github.abshpak.api.data.BrandsTestData;
 import io.github.abshpak.api.dto.BrandDto;
 import io.github.abshpak.api.dto.BrandRequestDto;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -21,6 +23,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 class BrandsCrudTests extends BaseApiTest {
 
     private final List<String> createdBrandIds = new ArrayList<>();
+
+    // Leftovers from runs that crashed before @AfterEach would otherwise pile up on the shared stand
+    @BeforeEach
+    void deleteLeftoverTestBrands() {
+        var adminBrands = asAdmin().brands();
+        adminBrands.getBrands().stream()
+                .filter(BrandsTestData::isTestBrand)
+                .map(BrandDto::getId)
+                .forEach(adminBrands::deleteBrand);
+    }
 
     @AfterEach
     void deleteCreatedBrands() {

@@ -1,5 +1,6 @@
 package io.github.abshpak.api.data;
 
+import io.github.abshpak.api.dto.BrandDto;
 import io.github.abshpak.api.dto.BrandRequestDto;
 
 import java.util.UUID;
@@ -26,4 +27,13 @@ public final class BrandsTestData {
                 .slug(SLUG_PREFIX + suffix)
                 .build();
     }
+
+
+    /**
+     * Whether the brand was created by these tests, judging by its slug prefix.
+     */
+    public static boolean isTestBrand(BrandDto brand) {
+        return brand.getSlug().startsWith(SLUG_PREFIX);
+    }
 }
+

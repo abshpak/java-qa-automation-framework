@@ -9,6 +9,8 @@ import io.github.abshpak.api.raw.BrandsApiRaw;
 import io.qameta.allure.Step;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 import static org.springframework.http.HttpStatus.CONFLICT;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.FORBIDDEN;
@@ -22,7 +24,7 @@ public class BrandsApiClient {
 
     private final BrandsApiRaw raw;
 
-    @Step("[api] Создать бренд «{request.name}»")
+    @Step("[api] Создать бренд \"{request.name}\"")
     public BrandDto createBrand(BrandRequestDto request) {
         return raw.postBrandRequest(request)
                 .then()
@@ -31,13 +33,23 @@ public class BrandsApiClient {
                 .as(BrandDto.class);
     }
 
-    @Step("[api] Создать бренд со slug «{request.slug}» и получить конфликт")
+    @Step("[api] Создать бренд со slug \"{request.slug}\" и получить конфликт")
     public BrandErrorsDto createBrandConflict(BrandRequestDto request) {
         return raw.postBrandRequest(request)
                 .then()
                 .statusCode(CONFLICT.value())
                 .extract()
                 .as(BrandErrorsDto.class);
+    }
+
+    @Step("[api] Получить все бренды")
+    public List<BrandDto> getBrands() {
+        var brands = raw.getBrandsRequest()
+                .then()
+                .statusCode(OK.value())
+                .extract()
+                .as(BrandDto[].class);
+        return List.of(brands);
     }
 
     @Step("[api] Получить бренд {brandId}")
@@ -49,7 +61,7 @@ public class BrandsApiClient {
                 .as(BrandDto.class);
     }
 
-    @Step("[api] Запросить бренд {brandId} и получить «не найден»")
+    @Step("[api] Запросить бренд {brandId} и получить \"не найден\"")
     public ErrorDto getMissingBrand(String brandId) {
         return raw.getBrandRequest(brandId)
                 .then()
