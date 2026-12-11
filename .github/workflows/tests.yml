@@ -1,4 +1,4 @@
-name: API tests
+name: Tests
 
 on:
   push:
@@ -14,9 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  api-tests:
+  tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
 
     env:
       TOOLSHOP_REPO: https://github.com/testsmith-io/practice-software-testing.git
@@ -47,7 +47,7 @@ jobs:
         run: docker run --privileged --rm tonistiigi/binfmt --install arm64
 
       - name: Start Toolshop stand
-        run: docker compose up -d mariadb laravel-api web
+        run: docker compose up -d mariadb laravel-api web angular-ui
 
       - name: Seed Toolshop database
         run: |
@@ -57,27 +57,42 @@ jobs:
       - name: Wait for Toolshop API
         run: timeout 180 bash -c 'until curl -sf http://localhost:8091/products > /dev/null; do sleep 5; done'
 
-      - name: Run API tests
+      - name: Wait for Toolshop UI
+        # The Angular UI builds itself on start-up and needs much longer than the API
+        run: timeout 600 bash -c 'until curl -sf http://localhost:4200 > /dev/null; do sleep 10; done'
+
+      - name: Run tests
         run: >
-          ./mvnw -B -ntp -pl api-tests -am verify
+          ./mvnw -B -ntp verify
           -Denv=local
+          -Dselenide.headless=true
           -Dcustomer.password="${{ secrets.CUSTOMER_PASSWORD }}"
           -Dadmin.password="${{ secrets.ADMIN_PASSWORD }}"
 
+      - name: Collect Allure results
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p target/allure-results
+          for module in api-tests ui-tests; do
+            if [ -d "$module/target/allure-results" ]; then
+              cp -r "$module/target/allure-results/." target/allure-results/
+            fi
+          done
+
       - name: Upload Allure results
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: allure-results
-          path: api-tests/target/allure-results
+          path: target/allure-results
           retention-days: 14
 
       - name: Generate Allure report
         id: allure
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         run: |
-          ./mvnw -B -ntp -pl api-tests allure:report
-          index=$(find api-tests/target/site -maxdepth 2 -name index.html | head -n 1)
+          ./mvnw -B -ntp -N allure:report
+          index=$(find target/site -maxdepth 2 -name index.html | head -n 1)
           [ -n "$index" ] || { echo "Allure report index.html not found"; exit 1; }
           echo "dir=$(dirname "$index")" >> "$GITHUB_OUTPUT"
 
@@ -85,8 +100,7 @@ jobs:
         if: ${{ steps.allure.outcome == 'success' }}
         uses: actions/upload-pages-artifact@v5
         with:
-          path:
-            ${{ steps.allure.outputs.dir }}
+          path: ${{ steps.allure.outputs.dir }}
 
       - name: Show Toolshop logs
         if: failure()
@@ -95,7 +109,7 @@ jobs:
           docker compose logs --tail=200
 
   publish-report:
-    needs: api-tests
+    needs: tests
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
