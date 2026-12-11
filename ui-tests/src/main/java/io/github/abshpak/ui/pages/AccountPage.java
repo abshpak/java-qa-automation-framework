@@ -1,5 +1,6 @@
 package io.github.abshpak.ui.pages;
 
+import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.exactText;
@@ -15,6 +16,8 @@ public class AccountPage extends BasePage {
     private static final String PAGE_TITLE = "[data-test='page-title']";
     private static final String TITLE_TEXT = "My account";
 
+    private final SelenideElement pageTitle = $(PAGE_TITLE).as("Заголовок личного кабинета");
+
     @Step("[ui] Открыть личный кабинет")
     public AccountPage openPage() {
         open(PATH);
@@ -22,7 +25,7 @@ public class AccountPage extends BasePage {
     }
 
     public AccountPage shouldBeOpened() {
-        $(PAGE_TITLE).shouldHave(exactText(TITLE_TEXT));
+        pageTitle.shouldHave(exactText(TITLE_TEXT));
         return this;
     }
 }

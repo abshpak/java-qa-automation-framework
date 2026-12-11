@@ -18,17 +18,21 @@ public class ProductCard {
     private static final String PRICE = "[data-test='product-price']";
 
     private final SelenideElement root;
+    private final SelenideElement name;
+    private final SelenideElement price;
 
     public ProductCard(SelenideElement root) {
         this.root = root;
+        this.name = root.$(NAME).as("Название в карточке товара");
+        this.price = root.$(PRICE).as("Цена в карточке товара");
     }
 
     public String name() {
-        return root.$(NAME).shouldHave(NON_BLANK_TEXT).getText();
+        return name.shouldHave(NON_BLANK_TEXT).getText();
     }
 
     public BigDecimal price() {
-        return Prices.parse(root.$(PRICE).shouldHave(NON_BLANK_TEXT).getText());
+        return Prices.parse(price.shouldHave(NON_BLANK_TEXT).getText());
     }
 
     @Step("[ui] Открыть страницу товара из каталога")

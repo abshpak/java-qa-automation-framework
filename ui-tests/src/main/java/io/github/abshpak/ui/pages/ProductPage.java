@@ -1,5 +1,6 @@
 package io.github.abshpak.ui.pages;
 
+import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import java.math.BigDecimal;
@@ -18,17 +19,21 @@ public class ProductPage extends BasePage {
     private static final String UNIT_PRICE = "[data-test='unit-price']";
     private static final String ADD_TO_CART = "[data-test='add-to-cart']";
 
+    private final SelenideElement productName = $(PRODUCT_NAME).as("Название на странице товара");
+    private final SelenideElement unitPrice = $(UNIT_PRICE).as("Цена на странице товара");
+    private final SelenideElement addToCartButton = $(ADD_TO_CART).as("Кнопка \"Add to cart\"");
+
     public String name() {
-        return $(PRODUCT_NAME).shouldHave(NON_BLANK_TEXT).getText();
+        return productName.shouldHave(NON_BLANK_TEXT).getText();
     }
 
     public BigDecimal unitPrice() {
-        return Prices.parse($(UNIT_PRICE).shouldHave(NON_BLANK_TEXT).getText());
+        return Prices.parse(unitPrice.shouldHave(NON_BLANK_TEXT).getText());
     }
 
     @Step("[ui] Добавить товар в корзину")
     public ProductPage addToCart() {
-        $(ADD_TO_CART).click();
+        addToCartButton.click();
         return this;
     }
 }

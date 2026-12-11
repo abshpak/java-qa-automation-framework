@@ -1,5 +1,6 @@
 package io.github.abshpak.ui.pages;
 
+import com.codeborne.selenide.SelenideElement;
 import io.github.abshpak.api.dto.LoginRequestDto;
 import io.qameta.allure.Step;
 
@@ -21,6 +22,12 @@ public class LoginPage extends BasePage {
     private static final String SUBMIT = "[data-test='login-submit']";
     private static final String LOGIN_ERROR = "[data-test='login-error']";
 
+    private final SelenideElement loginForm = $(LOGIN_FORM).as("Форма входа");
+    private final SelenideElement emailField = $(EMAIL).as("Поле \"Email address\"");
+    private final SelenideElement passwordField = $(PASSWORD).as("Поле \"Password\"");
+    private final SelenideElement submitButton = $(SUBMIT).as("Кнопка \"Login\"");
+    private final SelenideElement loginError = $(LOGIN_ERROR).as("Сообщение об ошибке входа");
+
     @Step("[ui] Открыть страницу входа")
     public LoginPage openPage() {
         open(PATH);
@@ -28,7 +35,7 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage shouldBeOpened() {
-        $(LOGIN_FORM).shouldBe(visible);
+        loginForm.shouldBe(visible);
         return this;
     }
 
@@ -45,12 +52,12 @@ public class LoginPage extends BasePage {
     }
 
     public String errorMessage() {
-        return $(LOGIN_ERROR).shouldHave(NON_BLANK_TEXT).getText();
+        return loginError.shouldHave(NON_BLANK_TEXT).getText();
     }
 
     private void submit(LoginRequestDto credentials) {
-        $(EMAIL).setValue(credentials.getEmail());
-        $(PASSWORD).setValue(withText(credentials.getPassword()).sensitive());
-        $(SUBMIT).click();
+        emailField.setValue(credentials.getEmail());
+        passwordField.setValue(withText(credentials.getPassword()).sensitive());
+        submitButton.click();
     }
 }
