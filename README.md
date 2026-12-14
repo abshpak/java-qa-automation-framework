@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/abshpak/java-qa-automation-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/abshpak/java-qa-automation-framework/actions/workflows/tests.yml)
 [![Allure Report](https://img.shields.io/badge/Allure-live%20report-orange)](https://abshpak.github.io/java-qa-automation-framework/)
+**English** | [Русский](README.ru.md)
 
 API, UI and database test automation framework
 for [Toolshop](https://github.com/testsmith-io/practice-software-testing),
