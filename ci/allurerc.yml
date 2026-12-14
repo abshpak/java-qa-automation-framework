@@ -1,0 +1,16 @@
+# Allure 3 settings for the combined CI report (API + UI).
+# Same grouping as the root allurerc.yml, plus the quality gate.
+plugins:
+  awesome:
+    options:
+      groupBy:
+        - feature
+
+qualityGate:
+  rules:
+    - id: release
+      # No failed or broken tests
+      maxFailures: 0
+      # API (20) + UI (8). Fewer means tests were skipped, filtered out or not discovered.
+      # Raise this number whenever tests are added.
+      minTestsCount: 28

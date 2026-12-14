@@ -37,7 +37,7 @@
         <testcontainers.version>2.0.5</testcontainers.version>
         <wiremock.version>3.13.2</wiremock.version>
         <allure.version>3.2.0</allure.version>
-        <allure-maven.version>3.1.0</allure-maven.version>
+        <allure-maven.version>3.2.0</allure-maven.version>
         <aspectj.version>1.9.27</aspectj.version>
         <slf4j.version>2.0.20</slf4j.version>
         <logback.version>1.6.8</logback.version>
@@ -50,6 +50,8 @@
         <versions-maven-plugin.version>2.25.1</versions-maven-plugin.version>
         <!-- Test selection: by default everything except learning examples (= regression) -->
         <excludedGroups>learning</excludedGroups>
+        <!-- Allure 3 settings; CI overrides it with -Dallure.config.path=ci/allurerc.yml -->
+        <allure.config.path>${maven.multiModuleProjectDirectory}/allurerc.yml</allure.config.path>
     </properties>
 
     <dependencyManagement>
@@ -200,7 +202,7 @@
                     <artifactId>allure-maven</artifactId>
                     <version>${allure-maven.version}</version>
                     <configuration>
-                        <configPath>${maven.multiModuleProjectDirectory}/allurerc.yml</configPath>
+                        <configPath>${allure.config.path}</configPath>
                     </configuration>
                 </plugin>
             </plugins>
