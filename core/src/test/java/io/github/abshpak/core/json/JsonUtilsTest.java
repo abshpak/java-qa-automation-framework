@@ -69,7 +69,7 @@ class JsonUtilsTest {
     }
 
     @Test
-    @DisplayName("Битый JSON даёт понятную ошибку")
+    @DisplayName("Битый JSON дает понятную ошибку")
     void shouldThrowClearErrorWhenJsonIsInvalid() {
         // Arrange
         var invalidJson = "not a json";

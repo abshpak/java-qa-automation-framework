@@ -84,6 +84,7 @@ flowchart LR
 | Brands (CRUD, roles, conflicts)         | 6   |    |                  |
 | Product catalog and search              | 2   | 3  |                  |
 | Cart                                    |     | 1  |                  |
+| Checkout and invoice totals             | 2   |    |                  |
 | API client behaviour (errors, timeouts) |     |    | 5 WireMock       |
 | Database access                         |     |    | 3 Testcontainers |
 

@@ -56,6 +56,8 @@ public class ToolshopSpecProvider {
                                     .connectTimeout(settings.timeout())
                                     .readTimeout(settings.timeout()))
                 .logConfig(LogConfig.logConfig()
-                                   .enableLoggingOfRequestAndResponseIfValidationFails());
+                                   .enableLoggingOfRequestAndResponseIfValidationFails()
+                                   // CI logs of a public repository are public: never print the token
+                                   .blacklistHeader(AUTHORIZATION));
     }
 }

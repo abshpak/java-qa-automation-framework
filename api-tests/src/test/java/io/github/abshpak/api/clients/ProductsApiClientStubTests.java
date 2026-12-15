@@ -77,7 +77,7 @@ class ProductsApiClientStubTests {
     }
 
     @Test
-    @DisplayName("Ошибка 500 от сервера даёт понятное сообщение")
+    @DisplayName("Ошибка 500 от сервера дает понятное сообщение")
     void shouldFailWithStatusCodeWhenServerReturnsError() {
         // Arrange
         WIREMOCK.stubFor(get(urlEqualTo(PRODUCTS_PATH))

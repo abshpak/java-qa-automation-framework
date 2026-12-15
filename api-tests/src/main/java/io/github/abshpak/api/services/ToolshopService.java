@@ -2,12 +2,14 @@ package io.github.abshpak.api.services;
 
 import io.github.abshpak.api.clients.BrandsApiClient;
 import io.github.abshpak.api.clients.CartsApiClient;
+import io.github.abshpak.api.clients.InvoicesApiClient;
 import io.github.abshpak.api.clients.ProductsApiClient;
 import io.github.abshpak.api.clients.UsersApiClient;
 import io.github.abshpak.api.db.DbSettings;
 import io.github.abshpak.api.db.repositories.ToolshopRepository;
 import io.github.abshpak.api.raw.BrandsApiRaw;
 import io.github.abshpak.api.raw.CartsApiRaw;
+import io.github.abshpak.api.raw.InvoicesApiRaw;
 import io.github.abshpak.api.raw.ProductsApiRaw;
 import io.github.abshpak.api.raw.UsersApiRaw;
 import io.github.abshpak.api.spec.ApiSettings;
@@ -29,6 +31,7 @@ public class ToolshopService {
     private final UsersApiClient users;
     private final BrandsApiClient brands;
     private final CartsApiClient carts;
+    private final InvoicesApiClient invoices;
     private ToolshopRepository db;
 
     public ToolshopService() {
@@ -46,6 +49,7 @@ public class ToolshopService {
         this.users = new UsersApiClient(new UsersApiRaw(spec));
         this.brands = new BrandsApiClient(new BrandsApiRaw(spec));
         this.carts = new CartsApiClient(new CartsApiRaw(spec));
+        this.invoices = new InvoicesApiClient(new InvoicesApiRaw(spec));
     }
 
     /**
@@ -70,6 +74,10 @@ public class ToolshopService {
 
     public CartsApiClient carts() {
         return carts;
+    }
+
+    public InvoicesApiClient invoices() {
+        return invoices;
     }
 
     /**

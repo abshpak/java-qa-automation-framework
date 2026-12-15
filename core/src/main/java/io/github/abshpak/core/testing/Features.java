@@ -9,6 +9,7 @@ public final class Features {
     public static final String AUTH = "Авторизация";
     public static final String BRANDS = "Бренды";
     public static final String CART = "Корзина";
+    public static final String CHECKOUT = "Оформление заказа";
 
     private Features() {
     }
