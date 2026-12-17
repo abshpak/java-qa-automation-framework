@@ -22,10 +22,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature(BRANDS)
 class BrandsCrudTests extends BaseApiTest {
 
-    private final BrandSteps brandSteps = new BrandSteps(asAdmin());
+    private BrandSteps brandSteps;
 
+    // Logging in calls the API, so it belongs in a fixture that Allure records, not in a field initializer
     @BeforeEach
-    void deleteLeftoverTestBrands() {
+    void prepareBrandSteps() {
+        brandSteps = new BrandSteps(asAdmin());
         brandSteps.deleteLeftoverTestBrands();
     }
 
