@@ -6,7 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import static io.github.abshpak.api.data.ErrorMessages.UNAUTHORIZED;
+import static io.github.abshpak.api.data.ErrorsTestData.UNAUTHORIZED;
 import static io.github.abshpak.api.data.UsersTestData.BEARER_TOKEN_TYPE;
 import static io.github.abshpak.api.data.UsersTestData.registeredCustomer;
 import static io.github.abshpak.api.data.UsersTestData.unknownUser;
