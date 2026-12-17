@@ -13,6 +13,7 @@ import java.util.UUID;
  */
 public final class BrandsTestData {
 
+    public static final String SLUG_TAKEN_MESSAGE = "A brand already exists with this slug.";
     private static final String NAME_PREFIX = "Test Brand ";
     private static final String SLUG_PREFIX = "test-brand-";
     private static final int SUFFIX_LENGTH = 8;
@@ -28,6 +29,15 @@ public final class BrandsTestData {
                 .build();
     }
 
+    /**
+     * A new brand that reuses an existing slug, to provoke a conflict.
+     */
+    public static BrandRequestDto brandWithSlug(String slug) {
+        return BrandRequestDto.builder()
+                .name(uniqueBrand().getName())
+                .slug(slug)
+                .build();
+    }
 
     /**
      * Whether the brand was created by these tests, judging by its slug prefix.

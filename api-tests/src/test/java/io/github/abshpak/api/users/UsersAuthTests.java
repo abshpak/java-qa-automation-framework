@@ -6,6 +6,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import static io.github.abshpak.api.data.ErrorMessages.UNAUTHORIZED;
+import static io.github.abshpak.api.data.UsersTestData.BEARER_TOKEN_TYPE;
 import static io.github.abshpak.api.data.UsersTestData.registeredCustomer;
 import static io.github.abshpak.api.data.UsersTestData.unknownUser;
 import static io.github.abshpak.core.testing.Features.AUTH;
@@ -14,8 +16,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature(AUTH)
 class UsersAuthTests extends BaseApiTest {
-
-    private static final String BEARER_TOKEN_TYPE = "bearer";
 
     @Test
     @DisplayName("Покупатель входит и получает Bearer-токен")
@@ -52,21 +52,20 @@ class UsersAuthTests extends BaseApiTest {
     @Test
     @DisplayName("Вход несуществующего пользователя отклоняется с 401")
     void shouldReturnUnauthorizedWhenUserDoesNotExist() {
-        // Arrange
-        var credentials = unknownUser();
-        var expectedError = "Unauthorized";
-
         // Act
-        var actualError = toolshop.users().loginUnauthorized(credentials);
+        var actualError = toolshop.users().loginUnauthorized(unknownUser());
 
         // Assert
-        assertThat(actualError.getError()).isEqualTo(expectedError);
+        assertThat(actualError.getError()).isEqualTo(UNAUTHORIZED);
     }
 
     @Test
     @DisplayName("Профиль без токена недоступен")
     void shouldRejectCurrentUserRequestWhenTokenMissing() {
-        // Act + Assert: клиент проверяет код 401
-        toolshop.users().getCurrentUserUnauthorized();
+        // Act
+        var actualError = toolshop.users().getCurrentUserUnauthorized();
+
+        // Assert
+        assertThat(actualError.getMessage()).isEqualTo(UNAUTHORIZED);
     }
 }

@@ -15,6 +15,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.mariadb.MariaDBContainer;
 
+import static io.github.abshpak.api.data.ProductsTestData.MISSING_PRODUCT_ID;
 import static io.github.abshpak.core.testing.Features.DATABASE;
 import static io.github.abshpak.core.testing.Tags.DB;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -23,8 +24,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Testcontainers
 @Feature(DATABASE)
 class ProductsDaoTests {
-
-    private static final String MISSING_PRODUCT_ID = "no-such-id";
 
     @Container
     private static final MariaDBContainer MARIADB = MariaDbContainers.productsDb();

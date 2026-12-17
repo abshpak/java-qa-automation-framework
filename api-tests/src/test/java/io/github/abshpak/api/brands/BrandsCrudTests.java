@@ -1,9 +1,7 @@
 package io.github.abshpak.api.brands;
 
 import io.github.abshpak.api.BaseApiTest;
-import io.github.abshpak.api.data.BrandsTestData;
-import io.github.abshpak.api.dto.BrandDto;
-import io.github.abshpak.api.dto.BrandRequestDto;
+import io.github.abshpak.api.steps.BrandSteps;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,10 +9,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import static io.github.abshpak.api.data.BrandsTestData.SLUG_TAKEN_MESSAGE;
+import static io.github.abshpak.api.data.BrandsTestData.brandWithSlug;
 import static io.github.abshpak.api.data.BrandsTestData.uniqueBrand;
+import static io.github.abshpak.api.data.ErrorMessages.FORBIDDEN;
+import static io.github.abshpak.api.data.ErrorMessages.NOT_FOUND;
+import static io.github.abshpak.api.data.ErrorMessages.UNAUTHORIZED;
 import static io.github.abshpak.core.testing.Features.BRANDS;
 import static io.github.abshpak.core.testing.Tags.SMOKE;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -22,22 +22,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature(BRANDS)
 class BrandsCrudTests extends BaseApiTest {
 
-    private final List<String> createdBrandIds = new ArrayList<>();
+    private final BrandSteps brandSteps = new BrandSteps(asAdmin());
 
-    // Leftovers from runs that crashed before @AfterEach would otherwise pile up on the shared stand
     @BeforeEach
     void deleteLeftoverTestBrands() {
-        var adminBrands = asAdmin().brands();
-        adminBrands.getBrands().stream()
-                .filter(BrandsTestData::isTestBrand)
-                .map(BrandDto::getId)
-                .forEach(adminBrands::deleteBrand);
+        brandSteps.deleteLeftoverTestBrands();
     }
 
     @AfterEach
     void deleteCreatedBrands() {
-        var adminBrands = asAdmin().brands();
-        createdBrandIds.forEach(adminBrands::deleteBrand);
+        brandSteps.deleteCreatedBrands();
     }
 
     @Test
@@ -46,7 +40,7 @@ class BrandsCrudTests extends BaseApiTest {
     void shouldReturnCreatedBrandWhenRequestedById() {
         // Arrange
         var request = uniqueBrand();
-        var createdBrand = createBrand(request);
+        var createdBrand = brandSteps.createBrand(request);
 
         // Act
         var actualBrand = toolshop.brands().getBrand(createdBrand.getId());
@@ -61,7 +55,7 @@ class BrandsCrudTests extends BaseApiTest {
     @DisplayName("Админ меняет имя и slug бренда")
     void shouldUpdateNameAndSlugWhenAdminChangesBrand() {
         // Arrange
-        var brandId = createBrand(uniqueBrand()).getId();
+        var brandId = brandSteps.createBrand(uniqueBrand()).getId();
         var updateRequest = uniqueBrand();
 
         // Act
@@ -78,48 +72,40 @@ class BrandsCrudTests extends BaseApiTest {
     @DisplayName("Удаленный админом бренд больше не находится")
     void shouldNotFindBrandWhenAdminDeletedIt() {
         // Arrange
-        var brandId = createBrand(uniqueBrand()).getId();
-        var expectedMessage = "Requested item not found";
+        var brandId = brandSteps.createBrand(uniqueBrand()).getId();
 
         // Act
-        asAdmin().brands().deleteBrand(brandId);
-        createdBrandIds.remove(brandId);
+        brandSteps.deleteBrand(brandId);
 
         // Assert
         var actualError = toolshop.brands().getMissingBrand(brandId);
-        assertThat(actualError.getMessage()).isEqualTo(expectedMessage);
+        assertThat(actualError.getMessage()).isEqualTo(NOT_FOUND);
     }
 
     @Test
     @DisplayName("Бренд с занятым slug не создается: 409")
     void shouldRejectBrandWhenSlugAlreadyExists() {
         // Arrange
-        var existingBrand = createBrand(uniqueBrand());
-        var duplicate = BrandRequestDto.builder()
-                .name(uniqueBrand().getName())
-                .slug(existingBrand.getSlug())
-                .build();
-        var expectedMessage = "A brand already exists with this slug.";
+        var existingBrand = brandSteps.createBrand(uniqueBrand());
 
         // Act
-        var actualErrors = toolshop.brands().createBrandConflict(duplicate);
+        var actualErrors = toolshop.brands().createBrandConflict(brandWithSlug(existingBrand.getSlug()));
 
         // Assert
-        assertThat(actualErrors.getSlug()).containsExactly(expectedMessage);
+        assertThat(actualErrors.getSlug()).containsExactly(SLUG_TAKEN_MESSAGE);
     }
 
     @Test
     @DisplayName("Без токена бренд не удаляется: 401")
     void shouldRejectDeletionWhenTokenMissing() {
         // Arrange
-        var brandId = createBrand(uniqueBrand()).getId();
-        var expectedMessage = "Unauthorized";
+        var brandId = brandSteps.createBrand(uniqueBrand()).getId();
 
         // Act
         var actualError = toolshop.brands().deleteBrandUnauthorized(brandId);
 
         // Assert
-        assertThat(actualError.getMessage()).isEqualTo(expectedMessage);
+        assertThat(actualError.getMessage()).isEqualTo(UNAUTHORIZED);
         assertThat(toolshop.brands().getBrand(brandId).getId()).isEqualTo(brandId);
     }
 
@@ -127,20 +113,13 @@ class BrandsCrudTests extends BaseApiTest {
     @DisplayName("Покупатель не может удалить бренд: 403")
     void shouldForbidDeletionWhenCustomerTriesToDelete() {
         // Arrange
-        var brandId = createBrand(uniqueBrand()).getId();
-        var expectedMessage = "Forbidden";
+        var brandId = brandSteps.createBrand(uniqueBrand()).getId();
 
         // Act
         var actualError = asCustomer().brands().deleteBrandForbidden(brandId);
 
         // Assert
-        assertThat(actualError.getMessage()).isEqualTo(expectedMessage);
+        assertThat(actualError.getMessage()).isEqualTo(FORBIDDEN);
         assertThat(toolshop.brands().getBrand(brandId).getId()).isEqualTo(brandId);
-    }
-
-    private BrandDto createBrand(BrandRequestDto request) {
-        var brand = asAdmin().brands().createBrand(request);
-        createdBrandIds.add(brand.getId());
-        return brand;
     }
 }

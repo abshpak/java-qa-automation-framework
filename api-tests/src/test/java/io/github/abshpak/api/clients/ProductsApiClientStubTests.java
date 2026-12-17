@@ -1,9 +1,7 @@
 package io.github.abshpak.api.clients;
 
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
-import io.github.abshpak.api.raw.ProductsApiRaw;
-import io.github.abshpak.api.spec.ApiSettings;
-import io.github.abshpak.api.spec.ToolshopSpecProvider;
+import io.github.abshpak.api.clients.support.ProductsClients;
 import io.github.abshpak.core.json.JsonUtils;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +14,7 @@ import java.math.BigDecimal;
 import java.time.Duration;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;
+import static com.github.tomakehurst.wiremock.client.WireMock.exactly;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
@@ -39,7 +38,6 @@ class ProductsApiClientStubTests {
 
     private static final Duration CLIENT_TIMEOUT = Duration.ofSeconds(1);
     private static final Duration SERVER_DELAY = Duration.ofSeconds(3);
-    private static final int EXPECTED_REQUEST_COUNT = 1;
     private static final String EMPTY_JSON_OBJECT = "{}";
     private static final String TIMEOUT_MESSAGE_FRAGMENT = "timed out";
 
@@ -52,8 +50,7 @@ class ProductsApiClientStubTests {
 
     @BeforeEach
     void createClient() {
-        var settings = new ApiSettings(WIREMOCK.baseUrl(), CLIENT_TIMEOUT);
-        productsClient = new ProductsApiClient(new ProductsApiRaw(new ToolshopSpecProvider(settings)));
+        productsClient = ProductsClients.forStub(WIREMOCK.baseUrl(), CLIENT_TIMEOUT);
     }
 
     @Test
@@ -72,7 +69,7 @@ class ProductsApiClientStubTests {
                 .usingRecursiveComparison()
                 .withComparatorForType(BigDecimal::compareTo, BigDecimal.class)
                 .isEqualTo(expectedPage);
-        WIREMOCK.verify(EXPECTED_REQUEST_COUNT, getRequestedFor(urlEqualTo(PRODUCTS_PATH))
+        WIREMOCK.verify(exactly(1), getRequestedFor(urlEqualTo(PRODUCTS_PATH))
                 .withHeader(ACCEPT, containing(APPLICATION_JSON_VALUE)));
     }
 

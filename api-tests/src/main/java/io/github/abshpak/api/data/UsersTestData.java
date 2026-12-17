@@ -14,6 +14,7 @@ import java.util.UUID;
  */
 public final class UsersTestData {
 
+    public static final String BEARER_TOKEN_TYPE = "bearer";
     private static final String UNKNOWN_EMAIL_TEMPLATE = "unknown-%s@example.com";
     private static final String UNKNOWN_PASSWORD = "wrong-password";
 

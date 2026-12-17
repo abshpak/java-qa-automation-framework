@@ -12,6 +12,7 @@ import java.util.List;
 public final class ProductsTestData {
 
     public static final int FIRST_PAGE = 1;
+    public static final String MISSING_PRODUCT_ID = "no-such-id";
 
     private static final String STUB_PRODUCT_ID = "stub-id";
     private static final String STUB_PRODUCT_NAME = "Stub Hammer";

@@ -1,10 +1,8 @@
 package io.github.abshpak.api.clients;
 
 import com.github.tomakehurst.wiremock.client.WireMock;
+import io.github.abshpak.api.clients.support.ProductsClients;
 import io.github.abshpak.api.clients.support.WireMockContainers;
-import io.github.abshpak.api.raw.ProductsApiRaw;
-import io.github.abshpak.api.spec.ApiSettings;
-import io.github.abshpak.api.spec.ToolshopSpecProvider;
 import io.github.abshpak.core.json.JsonUtils;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.BeforeAll;
@@ -20,6 +18,7 @@ import java.math.BigDecimal;
 import java.time.Duration;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;
+import static com.github.tomakehurst.wiremock.client.WireMock.exactly;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
@@ -42,7 +41,6 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 class ProductsApiClientContainerTests {
 
     private static final Duration CLIENT_TIMEOUT = Duration.ofSeconds(5);
-    private static final int EXPECTED_REQUEST_COUNT = 1;
 
     @Container
     private static final GenericContainer<?> WIREMOCK = WireMockContainers.wireMock();
@@ -60,8 +58,7 @@ class ProductsApiClientContainerTests {
     void resetStubsAndCreateClient() {
         wireMockClient.resetMappings();
         wireMockClient.resetRequests();
-        var settings = new ApiSettings(WireMockContainers.baseUrl(WIREMOCK), CLIENT_TIMEOUT);
-        productsClient = new ProductsApiClient(new ProductsApiRaw(new ToolshopSpecProvider(settings)));
+        productsClient = ProductsClients.forStub(WireMockContainers.baseUrl(WIREMOCK), CLIENT_TIMEOUT);
     }
 
     @Test
@@ -80,7 +77,7 @@ class ProductsApiClientContainerTests {
                 .usingRecursiveComparison()
                 .withComparatorForType(BigDecimal::compareTo, BigDecimal.class)
                 .isEqualTo(expectedPage);
-        wireMockClient.verifyThat(EXPECTED_REQUEST_COUNT, getRequestedFor(urlEqualTo(PRODUCTS_PATH))
+        wireMockClient.verifyThat(exactly(1), getRequestedFor(urlEqualTo(PRODUCTS_PATH))
                 .withHeader(ACCEPT, containing(APPLICATION_JSON_VALUE)));
     }
 

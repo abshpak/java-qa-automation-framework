@@ -44,9 +44,11 @@ public class UsersApiClient {
     }
 
     @Step("[api] Запросить профиль и получить отказ")
-    public void getCurrentUserUnauthorized() {
-        raw.getCurrentUserRequest()
+    public ErrorDto getCurrentUserUnauthorized() {
+        return raw.getCurrentUserRequest()
                 .then()
-                .statusCode(UNAUTHORIZED.value());
+                .statusCode(UNAUTHORIZED.value())
+                .extract()
+                .as(ErrorDto.class);
     }
 }

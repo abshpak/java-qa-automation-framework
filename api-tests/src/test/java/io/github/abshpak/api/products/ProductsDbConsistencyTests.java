@@ -1,7 +1,6 @@
 package io.github.abshpak.api.products;
 
 import io.github.abshpak.api.BaseApiTest;
-import io.github.abshpak.api.services.ToolshopService;
 import io.github.abshpak.core.config.Environments;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
@@ -20,8 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
         disabledReason = "Проверки в БД доступны только на локальном стенде: -Denv=local")
 @Feature(PRODUCTS)
 class ProductsDbConsistencyTests extends BaseApiTest {
-
-    private final ToolshopService toolshop = new ToolshopService();
 
     @Test
     @DisplayName("Имя и цена товара из API совпадают с записью в базе")
