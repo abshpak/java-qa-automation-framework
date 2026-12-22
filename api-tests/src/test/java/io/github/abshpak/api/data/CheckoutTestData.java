@@ -4,9 +4,11 @@ import io.github.abshpak.api.dto.AddressDto;
 import io.github.abshpak.api.dto.InvoiceRequestDto;
 import io.github.abshpak.api.dto.ProductDto;
 import org.assertj.core.groups.Tuple;
+import org.awaitility.Durations;
 import org.springframework.util.Assert;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
@@ -24,6 +26,15 @@ public final class CheckoutTestData {
 
     public static final String CASH_ON_DELIVERY = "cash-on-delivery";
     public static final String CITY_REQUIRED_MESSAGE = "The billing city field is required.";
+    public static final String DOCUMENT_COMPLETED = "COMPLETED";
+
+    /**
+     * The invoice document is produced by a scheduled job that runs once a minute and then
+     * takes up to ~20 seconds, so the worst case is about 80 seconds. Three minutes leave a margin
+     * for a slow stand without letting a stuck job hang the build.
+     */
+    public static final Duration DOCUMENT_GENERATION_TIMEOUT = Duration.ofMinutes(3);
+    public static final Duration DOCUMENT_POLL_INTERVAL = Durations.FIVE_SECONDS;
 
     private CheckoutTestData() {
     }

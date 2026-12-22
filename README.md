@@ -78,15 +78,15 @@ flowchart LR
 
 ## What is covered
 
-| Feature                                 | API | UI | Other            |
-|-----------------------------------------|-----|----|------------------|
-| Authentication                          | 4   | 4  |                  |
-| Brands (CRUD, roles, conflicts)         | 6   |    |                  |
-| Product catalog and search              | 2   | 3  |                  |
-| Cart                                    |     | 1  |                  |
-| Checkout and invoice totals             | 2   |    |                  |
-| API client behaviour (errors, timeouts) |     |    | 5 WireMock       |
-| Database access                         |     |    | 3 Testcontainers |
+| Feature                                                  | API | UI | Other            |
+|----------------------------------------------------------|-----|----|------------------|
+| Authentication                                           | 4   | 4  |                  |
+| Brands (CRUD, roles, conflicts)                          | 6   |    |                  |
+| Product catalog and search                               | 2   | 3  |                  |
+| Cart                                                     |     | 1  |                  |
+| Checkout, invoice totals and background invoice document | 3   |    |                  |
+| API client behaviour (errors, timeouts)                  |     |    | 5 WireMock       |
+| Database access                                          |     |    | 3 Testcontainers |
 
 Plus 10 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) checks that the environment is alive.
 

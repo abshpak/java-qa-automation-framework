@@ -53,6 +53,10 @@ jobs:
         run: |
           timeout 300 bash -c 'until docker compose exec -T laravel-api php artisan migrate:fresh --seed --force; do sleep 5; done'
           docker compose exec -T -u root laravel-api chown -R www-data:www-data storage
+      - name: Start Toolshop background jobs
+        # Started only after storage is owned by www-data: cron writing laravel.log as root
+        # once made the API answer 500
+        run: docker compose up -d cron
 
       - name: Wait for Toolshop API
         run: timeout 180 bash -c 'until curl -sf http://localhost:8091/products > /dev/null; do sleep 5; done'
