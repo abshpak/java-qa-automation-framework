@@ -5,6 +5,7 @@ import io.github.abshpak.api.services.ToolshopService;
 
 import static io.github.abshpak.api.data.UsersTestData.registeredAdmin;
 import static io.github.abshpak.api.data.UsersTestData.registeredCustomer;
+import static io.github.abshpak.api.data.UsersTestData.secondRegisteredCustomer;
 
 /**
  * Base class for API tests that work through {@link ToolshopService}.
@@ -30,6 +31,15 @@ public abstract class BaseApiTest {
      */
     protected ToolshopService asCustomer() {
         return loggedInAs(registeredCustomer());
+    }
+
+    /**
+     * Logs in as a second customer, different from {@link #asCustomer()}.
+     *
+     * @return a service that sends the second customer's token
+     */
+    protected ToolshopService asSecondCustomer() {
+        return loggedInAs(secondRegisteredCustomer());
     }
 
     private ToolshopService loggedInAs(LoginRequestDto credentials) {

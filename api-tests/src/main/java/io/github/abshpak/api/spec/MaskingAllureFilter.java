@@ -38,6 +38,8 @@ public class MaskingAllureFilter implements Filter {
     private static final String UTF8_ENCODING = "utf8";
     private static final Set<String> SENSITIVE_HEADERS = Set.of("authorization", "cookie", "set-cookie");
     private static final Set<String> SENSITIVE_FIELDS = Set.of("password", "access_token", "refresh_token", "token");
+    private static final Set<String> BINARY_CONTENT_TYPES = Set.of("application/pdf", "application/octet-stream");
+    private static final String BINARY_BODY_TEMPLATE = "[binary content, %d bytes]";
 
     @Override
     public Response filter(FilterableRequestSpecification requestSpec,
@@ -62,12 +64,29 @@ public class MaskingAllureFilter implements Filter {
     }
 
     private ExchangeResponse toExchangeResponse(Response response) {
-        var body = Optional.ofNullable(response.getBody().asString())
+        var body = isBinary(response.getContentType())
+                ? binaryPlaceholder(response)
+                : Optional.ofNullable(response.getBody().asString())
                 .filter(not(String::isEmpty))
                 .map(value -> toExchangeBody(response.getContentType(), value))
                 .orElse(null);
         return new ExchangeResponse(
                 response.getStatusCode(), response.getStatusLine(), toExchangeHeaders(response.getHeaders()), body);
+    }
+
+    private boolean isBinary(String contentType) {
+        return Optional.ofNullable(contentType)
+                .map(type -> type.toLowerCase(Locale.ROOT))
+                .filter(type -> BINARY_CONTENT_TYPES.stream().anyMatch(type::startsWith))
+                .isPresent();
+    }
+
+    /**
+     * Files such as PDFs are not text: the report gets their size instead of unreadable bytes.
+     */
+    private ExchangeBody binaryPlaceholder(Response response) {
+        var size = response.getBody().asByteArray().length;
+        return new ExchangeBody(response.getContentType(), UTF8_ENCODING, BINARY_BODY_TEMPLATE.formatted(size), size);
     }
 
     private List<ExchangeHeader> toExchangeHeaders(Headers headers) {

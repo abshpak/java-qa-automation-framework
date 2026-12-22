@@ -29,6 +29,16 @@ public final class UsersTestData {
                 .build();
     }
 
+    /**
+     * A second customer, for checks that one customer cannot reach another customer's data.
+     */
+    public static LoginRequestDto secondRegisteredCustomer() {
+        var config = ConfigCache.getOrCreate(ProjectConfig.class);
+        return LoginRequestDto.builder()
+                .email(config.secondCustomerEmail())
+                .password(config.secondCustomerPassword())
+                .build();
+    }
 
     public static LoginRequestDto registeredAdmin() {
         var config = ConfigCache.getOrCreate(ProjectConfig.class);

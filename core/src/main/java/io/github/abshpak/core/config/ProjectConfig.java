@@ -28,6 +28,8 @@ public interface ProjectConfig extends Config {
     String CUSTOMER_PASSWORD_KEY = "customer.password";
     String ADMIN_EMAIL_KEY = "admin.email";
     String ADMIN_PASSWORD_KEY = "admin.password";
+    String SECOND_CUSTOMER_EMAIL_KEY = "second.customer.email";
+    String SECOND_CUSTOMER_PASSWORD_KEY = "second.customer.password";
 
     @Key(API_BASE_URL_KEY)
     String apiBaseUrl();
@@ -59,4 +61,10 @@ public interface ProjectConfig extends Config {
 
     @Key(ADMIN_PASSWORD_KEY)
     String adminPassword();
+
+    @Key(SECOND_CUSTOMER_EMAIL_KEY)
+    String secondCustomerEmail();
+
+    @Key(SECOND_CUSTOMER_PASSWORD_KEY)
+    String secondCustomerPassword();
 }

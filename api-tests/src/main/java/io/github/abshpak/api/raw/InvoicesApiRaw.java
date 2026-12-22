@@ -13,7 +13,10 @@ public class InvoicesApiRaw {
 
     public static final String INVOICES_PATH = "/invoices";
     public static final String INVOICE_BY_ID_PATH = "/invoices/{invoiceId}";
-
+    // Toolshop names this path parameter {id}, but expects the invoice number (INV-...), not the id
+    public static final String INVOICE_DOCUMENT_STATUS_PATH = "/invoices/{invoiceNumber}/download-pdf-status";
+    public static final String INVOICE_PDF_PATH = "/invoices/{invoiceNumber}/download-pdf";
+    public static final String PDF_CONTENT_TYPE = "application/pdf";
     private final ToolshopSpecProvider spec;
 
     @Step("[api] Отправить запрос POST " + INVOICES_PATH)
@@ -31,5 +34,22 @@ public class InvoicesApiRaw {
                 .spec(spec.request())
                 .when()
                 .get(INVOICE_BY_ID_PATH, invoiceId);
+    }
+
+    @Step("[api] Отправить запрос GET " + INVOICE_DOCUMENT_STATUS_PATH)
+    public Response getInvoiceDocumentStatusRequest(String invoiceNumber) {
+        return given()
+                .spec(spec.request())
+                .when()
+                .get(INVOICE_DOCUMENT_STATUS_PATH, invoiceNumber);
+    }
+
+    @Step("[api] Отправить запрос GET " + INVOICE_PDF_PATH)
+    public Response getInvoicePdfRequest(String invoiceNumber) {
+        return given()
+                .spec(spec.request())
+                .accept(PDF_CONTENT_TYPE)
+                .when()
+                .get(INVOICE_PDF_PATH, invoiceNumber);
     }
 }

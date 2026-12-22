@@ -8,6 +8,7 @@ import org.awaitility.Durations;
 import org.springframework.util.Assert;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +28,9 @@ public final class CheckoutTestData {
     public static final String CASH_ON_DELIVERY = "cash-on-delivery";
     public static final String CITY_REQUIRED_MESSAGE = "The billing city field is required.";
     public static final String DOCUMENT_COMPLETED = "COMPLETED";
+    public static final String FOREIGN_INVOICE_PDF_DEFECT =
+            "https://github.com/testsmith-io/practice-software-testing/issues/866";
+    private static final String PDF_SIGNATURE = "%PDF-";
 
     /**
      * The invoice document is produced by a scheduled job that runs once a minute and then
@@ -37,6 +41,13 @@ public final class CheckoutTestData {
     public static final Duration DOCUMENT_POLL_INTERVAL = Durations.FIVE_SECONDS;
 
     private CheckoutTestData() {
+    }
+
+    /**
+     * Bytes every PDF file starts with. A new array on every call, because arrays are mutable.
+     */
+    public static byte[] pdfSignature() {
+        return PDF_SIGNATURE.getBytes(StandardCharsets.US_ASCII);
     }
 
     /**

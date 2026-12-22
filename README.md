@@ -78,17 +78,23 @@ flowchart LR
 
 ## What is covered
 
-| Feature                                                  | API | UI | Other            |
-|----------------------------------------------------------|-----|----|------------------|
-| Authentication                                           | 4   | 4  |                  |
-| Brands (CRUD, roles, conflicts)                          | 6   |    |                  |
-| Product catalog and search                               | 2   | 3  |                  |
-| Cart                                                     |     | 1  |                  |
-| Checkout, invoice totals and background invoice document | 3   |    |                  |
-| API client behaviour (errors, timeouts)                  |     |    | 5 WireMock       |
-| Database access                                          |     |    | 3 Testcontainers |
+| Feature                                           | API | UI | Other            |
+|---------------------------------------------------|-----|----|------------------|
+| Authentication                                    | 4   | 4  |                  |
+| Brands (CRUD, roles, conflicts)                   | 6   |    |                  |
+| Product catalog and search                        | 2   | 3  |                  |
+| Cart                                              |     | 1  |                  |
+| Checkout, invoice totals and invoice PDF download | 3   |    |                  |
+| API client behaviour (errors, timeouts)           |     |    | 5 WireMock       |
+| Database access                                   |     |    | 3 Testcontainers |
 
 Plus 10 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) checks that the environment is alive.
+
+## Defects found in Toolshop
+
+| Defect                                                                        | Issue                                                                        | Test                                                       |
+|-------------------------------------------------------------------------------|------------------------------------------------------------------------------|------------------------------------------------------------|
+| Any authenticated customer can download another customer's invoice PDF (BOLA) | [#866](https://github.com/testsmith-io/practice-software-testing/issues/866) | `InvoiceDocumentTests`, disabled until the defect is fixed |
 
 ## Running locally
 
