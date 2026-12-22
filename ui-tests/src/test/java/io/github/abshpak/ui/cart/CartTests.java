@@ -13,9 +13,6 @@ import static io.github.abshpak.core.testing.Features.CART;
 @Feature(CART)
 class CartTests extends BaseUiTest {
 
-    private static final int FIRST_CARD = 0;
-    private static final int ONE_ITEM = 1;
-
     // Runs before BaseUiTest closes the browser, so the cart id is still readable
     @AfterEach
     void deleteCart() {
@@ -26,12 +23,12 @@ class CartTests extends BaseUiTest {
     @DisplayName("Добавленный товар отображается в счетчике корзины")
     void shouldShowOneItemInCartWhenProductAdded() {
         // Arrange
-        var productPage = new HomePage().openPage().productCard(FIRST_CARD).open();
+        var productPage = new HomePage().openPage().firstProductCard().open();
 
         // Act
         productPage.addToCart();
 
         // Assert
-        productPage.header().shouldHaveCartQuantity(ONE_ITEM);
+        productPage.header().shouldHaveCartQuantity(1);
     }
 }

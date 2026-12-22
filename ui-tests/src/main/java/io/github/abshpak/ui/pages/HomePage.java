@@ -26,7 +26,6 @@ public class HomePage extends BasePage {
     private static final String SEARCH_SUBMIT = "[data-test='search-submit']";
     // rendered only after the search results replace the catalog
     private static final String SEARCH_COMPLETED = "[data-test='search_completed']";
-    private static final String PRODUCT_CARD_ALIAS = "Карточка товара №%d в каталоге";
 
     private final ElementsCollection productNames = $$(PRODUCT_NAME).as("Названия товаров в каталоге");
     private final ElementsCollection productCards = $$(PRODUCT_CARD).as("Карточки товаров в каталоге");
@@ -49,9 +48,8 @@ public class HomePage extends BasePage {
         return productNames.texts();
     }
 
-    public ProductCard productCard(int index) {
-        var card = productCards.get(index).as(PRODUCT_CARD_ALIAS.formatted(index + 1));
-        return new ProductCard(card);
+    public ProductCard firstProductCard() {
+        return new ProductCard(productCards.first().as("Первая карточка товара в каталоге"));
     }
 
     @Step("[ui] Найти товары по запросу \"{term}\"")

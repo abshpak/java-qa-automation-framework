@@ -1,0 +1,20 @@
+package io.github.abshpak.ui.steps;
+
+import io.github.abshpak.api.dto.LoginRequestDto;
+import io.github.abshpak.api.services.ToolshopService;
+import io.qameta.allure.Step;
+
+/**
+ * Customer data looked up through the API: the source of truth for what the UI should show.
+ */
+public class CustomerSteps {
+
+    private final ToolshopService toolshop = new ToolshopService();
+
+    @Step("Узнать имя покупателя через API")
+    public String fullNameOf(LoginRequestDto credentials) {
+        var token = toolshop.users().login(credentials).getAccessToken();
+        var profile = toolshop.withToken(token).users().getCurrentUser();
+        return profile.getFirstName() + " " + profile.getLastName();
+    }
+}

@@ -12,13 +12,11 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 @Feature(PRODUCTS)
 class ProductPageTests extends BaseUiTest {
 
-    private static final int FIRST_CARD = 0;
-
     @Test
     @DisplayName("Страница товара показывает те же название и цену, что и карточка в каталоге")
     void shouldShowSameNameAndPriceWhenProductOpenedFromCatalog() {
         // Arrange
-        var card = new HomePage().openPage().productCard(FIRST_CARD);
+        var card = new HomePage().openPage().firstProductCard();
         var expectedName = card.name();
         var expectedPrice = card.price();
 

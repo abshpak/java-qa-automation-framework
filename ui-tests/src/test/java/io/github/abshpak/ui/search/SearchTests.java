@@ -7,12 +7,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static io.github.abshpak.core.testing.Features.PRODUCTS;
+import static io.github.abshpak.ui.data.CatalogTestData.SEARCH_TERM;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature(PRODUCTS)
 class SearchTests extends BaseUiTest {
-
-    private static final String SEARCH_TERM = "pliers";
 
     @Test
     @DisplayName("Поиск по названию показывает только подходящие товары")
