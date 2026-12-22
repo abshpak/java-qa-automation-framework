@@ -23,8 +23,8 @@ class CartTests extends BaseUiTest {
     @DisplayName("Добавленный товар отображается в счетчике корзины")
     void shouldShowOneItemInCartWhenProductAdded() {
         // Arrange
-        var productPage = new HomePage().openPage().firstProductCard().open();
-
+        var productPage = new HomePage().openPage().firstInStockProductCard().open();
+        
         // Act
         productPage.addToCart();
 

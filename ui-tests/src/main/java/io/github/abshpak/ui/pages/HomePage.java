@@ -22,6 +22,7 @@ public class HomePage extends BasePage {
     private static final String PATH = "/";
     private static final String PRODUCT_NAME = "[data-test='product-name']";
     private static final String PRODUCT_CARD = "a[data-test^='product-']";
+    private static final String IN_STOCK_PRODUCT_CARD = PRODUCT_CARD + ":not(:has([data-test='out-of-stock']))";
     private static final String SEARCH_QUERY = "[data-test='search-query']";
     private static final String SEARCH_SUBMIT = "[data-test='search-submit']";
     // rendered only after the search results replace the catalog
@@ -29,8 +30,10 @@ public class HomePage extends BasePage {
 
     private final ElementsCollection productNames = $$(PRODUCT_NAME).as("Названия товаров в каталоге");
     private final ElementsCollection productCards = $$(PRODUCT_CARD).as("Карточки товаров в каталоге");
+    private final SelenideElement firstInStockCard =
+            $(IN_STOCK_PRODUCT_CARD).as("Первая карточка товара в наличии");
     private final SelenideElement searchQuery = $(SEARCH_QUERY).as("Поле поиска");
-    private final SelenideElement searchSubmit = $(SEARCH_SUBMIT).as("Кнопка «Search»");
+    private final SelenideElement searchSubmit = $(SEARCH_SUBMIT).as("Кнопка \"Search\"");
     private final SelenideElement searchCompleted = $(SEARCH_COMPLETED).as("Результаты поиска");
 
     @Step("[ui] Открыть главную страницу")
@@ -50,6 +53,14 @@ public class HomePage extends BasePage {
 
     public ProductCard firstProductCard() {
         return new ProductCard(productCards.first().as("Первая карточка товара в каталоге"));
+    }
+
+    /**
+     * The first product that can be bought. Orders lower the stock on a shared stand,
+     * so the first card of the catalog may be sold out.
+     */
+    public ProductCard firstInStockProductCard() {
+        return new ProductCard(firstInStockCard);
     }
 
     @Step("[ui] Найти товары по запросу \"{term}\"")
