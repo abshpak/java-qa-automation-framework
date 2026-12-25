@@ -92,9 +92,9 @@ Plus 10 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) check
 
 ## Defects found in Toolshop
 
-| Defect                                                                        | Issue                                                                        | Test                                                       |
-|-------------------------------------------------------------------------------|------------------------------------------------------------------------------|------------------------------------------------------------|
-| Any authenticated customer can download another customer's invoice PDF (BOLA) | [#866](https://github.com/testsmith-io/practice-software-testing/issues/866) | `InvoiceDocumentTests`, disabled until the defect is fixed |
+| Defect                                                                        | Issue                                                                                                                                                                                                                                     | Test                                                                           |
+|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| Any authenticated customer can download another customer's invoice PDF (BOLA) | [#866](https://github.com/testsmith-io/practice-software-testing/issues/866), fixed by the maintainer the same day ([ac40b81](https://github.com/testsmith-io/practice-software-testing/commit/ac40b810840bdaf6175d73a968870529a2adab34)) | `InvoiceDocumentTests`, disabled until the pinned stand image includes the fix |
 
 ## Running locally
 
