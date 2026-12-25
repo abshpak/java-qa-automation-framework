@@ -18,6 +18,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 import static org.springframework.http.HttpStatus.OK;
 import static org.springframework.http.HttpStatus.UNAUTHORIZED;
+import static org.springframework.http.HttpStatus.UNPROCESSABLE_CONTENT;
 
 @RequiredArgsConstructor
 public class BrandsApiClient {
@@ -38,6 +39,15 @@ public class BrandsApiClient {
         return raw.postBrandRequest(request)
                 .then()
                 .statusCode(CONFLICT.value())
+                .extract()
+                .as(BrandErrorsDto.class);
+    }
+
+    @Step("[api] Создать бренд с неверными данными и получить ошибки проверки")
+    public BrandErrorsDto createBrandUnprocessable(BrandRequestDto request) {
+        return raw.postBrandRequest(request)
+                .then()
+                .statusCode(UNPROCESSABLE_CONTENT.value())
                 .extract()
                 .as(BrandErrorsDto.class);
     }

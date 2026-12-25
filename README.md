@@ -81,7 +81,7 @@ flowchart LR
 | Feature                                           | API | UI | Other            |
 |---------------------------------------------------|-----|----|------------------|
 | Authentication                                    | 4   | 4  |                  |
-| Brands (CRUD, roles, conflicts)                   | 6   |    |                  |
+| Brands (CRUD, roles, conflicts, validation)       | 19  |    |                  |
 | Product catalog and search                        | 2   | 3  |                  |
 | Cart                                              |     | 1  |                  |
 | Checkout, invoice totals and invoice PDF download | 3   |    |                  |
