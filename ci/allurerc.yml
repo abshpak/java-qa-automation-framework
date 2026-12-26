@@ -11,6 +11,6 @@ qualityGate:
     - id: release
       # No failed or broken tests
       maxFailures: 0
-      # API (36) + UI (8). Fewer means tests were skipped, filtered out or not discovered.
+      # API (48) + UI (8). Fewer means tests were skipped, filtered out or not discovered.
       # Raise this number whenever tests are added.
-      minTestsCount: 44
+      minTestsCount: 56

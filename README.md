@@ -82,7 +82,7 @@ flowchart LR
 |---------------------------------------------------|-----|----|------------------|
 | Authentication                                    | 4   | 4  |                  |
 | Brands (CRUD, roles, conflicts, validation)       | 19  |    |                  |
-| Product catalog and search                        | 2   | 3  |                  |
+| Product catalog, search, sorting and filters      | 14  | 3  |                  |
 | Cart                                              |     | 1  |                  |
 | Checkout, invoice totals and invoice PDF download | 3   |    |                  |
 | API client behaviour (errors, timeouts)           |     |    | 5 WireMock       |
