@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature(PRODUCTS)
 class ProductsFilterTests extends BaseApiTest {
 
-    @ParameterizedTest(name = "Каталог сортируется: {0}")
+    @ParameterizedTest(name = "({0})")
     @EnumSource
     @DisplayName("Каталог сортируется по цене и названию")
     void shouldReturnProductsInRequestedOrder(ProductSortData sort) {
@@ -29,7 +29,7 @@ class ProductsFilterTests extends BaseApiTest {
                 .isSortedAccordingTo(sort.getExpectedOrder());
     }
 
-    @ParameterizedTest(name = "Фильтр по цене, {0}")
+    @ParameterizedTest(name = "({0})")
     @EnumSource
     @DisplayName("Фильтр по цене включает обе границы")
     void shouldIncludeBothBoundariesWhenFilteringByPrice(PriceRangeData range) {
@@ -50,7 +50,7 @@ class ProductsFilterTests extends BaseApiTest {
                 .allSatisfy(found -> assertThat(found.getPrice()).isBetween(minPrice, maxPrice));
     }
 
-    @ParameterizedTest(name = "Фильтр по категории {0} возвращает только ее товары")
+    @ParameterizedTest(name = "({0})")
     @ValueSource(strings = { "pliers", "hammer", "hand-saw" })
     @DisplayName("Фильтр по категории возвращает только ее товары")
     void shouldReturnOnlyCategoryProductsWhenFilteringByCategory(String categorySlug) {
@@ -67,3 +67,4 @@ class ProductsFilterTests extends BaseApiTest {
         return toolshop.products().getProducts().getData().getFirst();
     }
 }
+

@@ -37,7 +37,7 @@ class ProductsDaoTests {
         productsDao = new ToolshopRepository(settings).products();
     }
 
-    @ParameterizedTest(name = "{0}")
+    @ParameterizedTest(name = "({0})")
     @EnumSource(SeedProduct.class)
     @DisplayName("Товар из базы превращается в объект с теми же значениями")
     void shouldReturnEntityWhenProductExists(SeedProduct expectedProduct) {

@@ -39,9 +39,9 @@ class BrandsValidationTests extends BaseApiTest {
         brandSteps.deleteLeftoverTestBrands();
     }
 
-    @ParameterizedTest(name = "Бренд не создается, если {0}: 422")
+    @ParameterizedTest(name = "({0})")
     @EnumSource
-    @DisplayName("Бренд с неверными данными не создается")
+    @DisplayName("Бренд с неверными данными не создается: 422")
     void shouldRejectBrandWhenDataIsInvalid(InvalidBrandData invalidBrand) {
         // Act
         var actualErrors = toolshop.brands().createBrandUnprocessable(invalidBrand.getRequest());
@@ -50,7 +50,7 @@ class BrandsValidationTests extends BaseApiTest {
         assertThat(actualErrors).isEqualTo(invalidBrand.getExpectedErrors());
     }
 
-    @ParameterizedTest(name = "Создается бренд с именем длиной {0}")
+    @ParameterizedTest(name = "(длина {0})")
     @ValueSource(ints = { MIN_LENGTH, MAX_LENGTH })
     @DisplayName("Создается бренд с именем предельной длины")
     void shouldCreateBrandWhenNameLengthIsOnBoundary(int nameLength) {
