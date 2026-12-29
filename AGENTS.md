@@ -31,7 +31,8 @@ API and UI tests with `-Denv=local` need a running Toolshop stand. The gRPC modu
 - Structure: Arrange, Act, Assert, marked with comments.
 - Tests contain only the scenario. Constants and data builders go to `*TestData` and `*Data` classes,
   repeated preparation goes to `*Steps` classes.
-- Method names: `shouldDoSomethingWhenCondition`. `@DisplayName` and `@Step` texts are in Russian, without the letter "ё".
+- Method names: `shouldDoSomethingWhenCondition`. `@DisplayName` and `@Step` texts are in Russian, without the letter "
+  ё".
 - Same actions with different data: one parameterized test. Different actions: separate tests, no `if` inside a test.
 - Every test cleans up the data it creates, also when it fails.
 - Compare money with `isEqualByComparingTo`, never with `double`.
