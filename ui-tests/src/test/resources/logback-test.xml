@@ -7,6 +7,8 @@
     </appender>
 
     <logger name="io.github.abshpak" level="INFO"/>
+    <!-- Selenide does not enable BiDi for Chrome but warns about it in every test -->
+    <logger name="com.codeborne.selenide.impl.BiDiUti" level="ERROR"/>
 
     <root level="WARN">
         <appender-ref ref="CONSOLE"/>
