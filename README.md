@@ -146,5 +146,6 @@ On every push and pull request, [GitHub Actions](.github/workflows/tests.yml):
 
 - Test names (`@DisplayName`) and Allure steps are written in Russian, the language of the intended report readers;
   code, commits and documentation are in English.
+- Project rules for AI coding assistants are in [`AGENTS.md`](AGENTS.md).
 - Toolshop is developed by [Testsmith](https://github.com/testsmith-io/practice-software-testing) and is used here
   only as a system under test; its code is not included in this repository.
