@@ -42,6 +42,7 @@ instance of the shop and publishes an Allure report with a quality gate.
 | Test framework            | JUnit 6, AssertJ (incl. soft assertions)                      |
 | API                       | REST Assured 7, Jackson, Lombok                               |
 | UI                        | Selenide 7, Chrome (headless in CI)                           |
+| gRPC                      | grpc-java, Protobuf, PostgreSQL                               |
 | Database                  | Spring JDBC (`JdbcTemplate`), MariaDB                         |
 | Test doubles & containers | WireMock, Testcontainers                                      |
 | Configuration             | Owner (per-environment properties, overridable with `-D`)     |
@@ -70,11 +71,12 @@ flowchart LR
     D --> DB[(MariaDB)]
 ```
 
-| Module      | Contents                                                                   |
-|-------------|----------------------------------------------------------------------------|
-| `core`      | Configuration, JSON helpers, secret masking, shared test tags and features |
-| `api-tests` | API clients, DTOs, database access, API / component / DAO tests            |
-| `ui-tests`  | Page objects, components, browser session helpers, UI tests                |
+| Module       | Contents                                                                                               |
+|--------------|--------------------------------------------------------------------------------------------------------|
+| `core`       | Configuration, JSON helpers, secret masking, shared test tags and features                             |
+| `api-tests`  | API clients, DTOs, database access, API / component / DAO tests                                        |
+| `grpc-tests` | gRPC client generated from `.proto`, tests of the OpenTelemetry Demo product catalog in Testcontainers |
+| `ui-tests`   | Page objects, components, browser session helpers, UI tests                                            |
 
 ## What is covered
 
@@ -87,6 +89,7 @@ flowchart LR
 | Checkout, invoice totals and invoice PDF download | 3   |    |                  |
 | API client behaviour (errors, timeouts)           |     |    | 5 WireMock       |
 | Database access                                   |     |    | 3 Testcontainers |
+| gRPC product catalog (OpenTelemetry Demo)         |     |    | 11 gRPC          |
 
 Plus 10 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) checks that the environment is alive.
 
