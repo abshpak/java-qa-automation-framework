@@ -5,6 +5,7 @@ import io.github.abshpak.grpc.clients.ProductCatalogClient;
 import io.github.abshpak.grpc.containers.ProductCatalogStand;
 import io.github.abshpak.grpc.contract.Product;
 import io.github.abshpak.grpc.data.CatalogProductData;
+import io.github.abshpak.grpc.data.CatalogSearchData;
 import io.grpc.ManagedChannel;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.AfterAll;
@@ -12,6 +13,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
@@ -68,6 +71,19 @@ class ProductCatalogTests {
 
         // Assert
         assertThat(actualCode).isEqualTo(NOT_FOUND);
+    }
+
+    @ParameterizedTest(name = "({0})")
+    @EnumSource
+    @DisplayName("Поиск возвращает только подходящие товары")
+    void shouldReturnMatchingProductsWhenSearching(CatalogSearchData search) {
+        // Act
+        var foundProducts = catalog.searchProducts(search.getQuery());
+
+        // Assert
+        assertThat(foundProducts)
+                .extracting(Product::getId)
+                .containsExactlyInAnyOrderElementsOf(search.getExpectedIds());
     }
 
     @Test

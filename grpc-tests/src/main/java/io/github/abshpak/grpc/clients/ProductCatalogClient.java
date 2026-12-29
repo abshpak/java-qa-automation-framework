@@ -5,6 +5,7 @@ import io.github.abshpak.grpc.contract.GetProductRequest;
 import io.github.abshpak.grpc.contract.Product;
 import io.github.abshpak.grpc.contract.ProductCatalogServiceGrpc;
 import io.github.abshpak.grpc.contract.ProductCatalogServiceGrpc.ProductCatalogServiceBlockingStub;
+import io.github.abshpak.grpc.contract.SearchProductsRequest;
 import io.grpc.Channel;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
@@ -52,6 +53,16 @@ public class ProductCatalogClient {
         return stubWithDeadline()
                 .listProducts(Empty.getDefaultInstance())
                 .getProductsList();
+    }
+
+    @Step("[grpc] Найти товары по запросу \"{query}\"")
+    public List<Product> searchProducts(String query) {
+        var request = SearchProductsRequest.newBuilder()
+                .setQuery(query)
+                .build();
+        return stubWithDeadline()
+                .searchProducts(request)
+                .getResultsList();
     }
 
     // A deadline is a moment in time, not a duration, so every call needs a new one
