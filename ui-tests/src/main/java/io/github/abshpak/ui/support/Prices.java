@@ -1,4 +1,4 @@
-package io.github.abshpak.ui.pages;
+package io.github.abshpak.ui.support;
 
 import java.math.BigDecimal;
 

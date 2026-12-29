@@ -23,7 +23,7 @@ class SearchTests extends BaseUiTest {
         homePage.search(SEARCH_TERM);
 
         // Assert
-        assertThat(homePage.productNames())
+        assertThat(homePage.getProductNames())
                 .isNotEmpty()
                 .allSatisfy(name -> assertThat(name).containsIgnoringCase(SEARCH_TERM));
     }

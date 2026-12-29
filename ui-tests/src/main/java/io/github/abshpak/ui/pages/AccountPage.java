@@ -24,6 +24,7 @@ public class AccountPage extends BasePage {
         return this;
     }
 
+    @Step("[ui] Проверить, что открыт личный кабинет")
     public AccountPage shouldBeOpened() {
         pageTitle.shouldHave(exactText(TITLE_TEXT));
         return this;

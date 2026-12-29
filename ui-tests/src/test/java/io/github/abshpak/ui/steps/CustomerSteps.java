@@ -11,8 +11,8 @@ public class CustomerSteps {
 
     private final ToolshopService toolshop = new ToolshopService();
 
-    @Step("Узнать имя покупателя через API")
-    public String fullNameOf(LoginRequestDto credentials) {
+    @Step("Получить имя покупателя через API")
+    public String getFullName(LoginRequestDto credentials) {
         var token = toolshop.users().login(credentials).getAccessToken();
         var profile = toolshop.withToken(token).users().getCurrentUser();
         return profile.getFirstName() + " " + profile.getLastName();

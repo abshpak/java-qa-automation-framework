@@ -19,7 +19,7 @@ class HomePageTests extends BaseUiTest {
     @DisplayName("Главная страница показывает каталог товаров с названиями")
     void shouldShowProductNamesWhenHomePageOpened() {
         // Act
-        var productNames = new HomePage().openPage().productNames();
+        var productNames = new HomePage().openPage().getProductNames();
 
         // Assert
         assertThat(productNames)

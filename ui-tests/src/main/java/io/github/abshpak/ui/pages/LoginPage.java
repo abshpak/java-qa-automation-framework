@@ -8,7 +8,7 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.SetValueOptions.withText;
-import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
+import static io.github.abshpak.ui.support.UiConditions.NON_BLANK_TEXT;
 
 /**
  * Sign-in page.
@@ -34,6 +34,7 @@ public class LoginPage extends BasePage {
         return this;
     }
 
+    @Step("[ui] Проверить, что открыта страница входа")
     public LoginPage shouldBeOpened() {
         loginForm.shouldBe(visible);
         return this;
@@ -51,7 +52,8 @@ public class LoginPage extends BasePage {
         return this;
     }
 
-    public String errorMessage() {
+    @Step("[ui] Получить сообщение об ошибке входа")
+    public String getErrorMessage() {
         return loginError.shouldHave(NON_BLANK_TEXT).getText();
     }
 

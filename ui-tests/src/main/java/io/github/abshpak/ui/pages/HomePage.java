@@ -12,7 +12,7 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 import static com.codeborne.selenide.Selenide.open;
-import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
+import static io.github.abshpak.ui.support.UiConditions.NON_BLANK_TEXT;
 
 /**
  * Toolshop home page: the product catalog.
@@ -45,7 +45,8 @@ public class HomePage extends BasePage {
     /**
      * Names of the products shown in the grid, read once the cards are filled with data.
      */
-    public List<String> productNames() {
+    @Step("[ui] Получить названия товаров в каталоге")
+    public List<String> getProductNames() {
         productNames.shouldHave(sizeGreaterThan(0));
         productNames.first().shouldHave(NON_BLANK_TEXT);
         return productNames.texts();

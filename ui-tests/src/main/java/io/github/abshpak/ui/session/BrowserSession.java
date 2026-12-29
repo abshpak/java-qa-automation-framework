@@ -6,7 +6,7 @@ import io.qameta.allure.Step;
 
 import java.util.Optional;
 
-import static com.codeborne.selenide.Selenide.localStorage;
+import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.Selenide.sessionStorage;
 
@@ -22,6 +22,8 @@ public final class BrowserSession {
     private static final String AUTH_TOKEN_KEY = "auth-token";
     private static final String START_PAGE = "/";
     private static final String CART_ID_KEY = "cart_id";
+    // localStorage().setItem() would print the token in the Allure report, a plain script does not
+    private static final String SAVE_TO_LOCAL_STORAGE_SCRIPT = "localStorage.setItem(arguments[0], arguments[1])";
 
     private BrowserSession() {
     }
@@ -30,9 +32,8 @@ public final class BrowserSession {
     public static void loginAs(LoginRequestDto credentials) {
         var token = new ToolshopService().users().login(credentials).getAccessToken();
         open(START_PAGE);
-        localStorage().setItem(AUTH_TOKEN_KEY, token);
+        executeJavaScript(SAVE_TO_LOCAL_STORAGE_SCRIPT, AUTH_TOKEN_KEY, token);
     }
-
 
     /**
      * Deletes the server-side cart created in this browser, if any.

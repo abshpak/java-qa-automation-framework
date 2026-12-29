@@ -1,13 +1,13 @@
 package io.github.abshpak.ui.pages.components;
 
 import com.codeborne.selenide.SelenideElement;
-import io.github.abshpak.ui.pages.Prices;
 import io.github.abshpak.ui.pages.ProductPage;
+import io.github.abshpak.ui.support.Prices;
 import io.qameta.allure.Step;
 
 import java.math.BigDecimal;
 
-import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
+import static io.github.abshpak.ui.support.UiConditions.NON_BLANK_TEXT;
 
 /**
  * A product card in the catalog grid.
@@ -27,11 +27,13 @@ public class ProductCard {
         this.price = root.$(PRICE).as("Цена в карточке товара");
     }
 
-    public String name() {
+    @Step("[ui] Получить название из карточки товара")
+    public String getName() {
         return name.shouldHave(NON_BLANK_TEXT).getText();
     }
 
-    public BigDecimal price() {
+    @Step("[ui] Получить цену из карточки товара")
+    public BigDecimal getPrice() {
         return Prices.parse(price.shouldHave(NON_BLANK_TEXT).getText());
     }
 

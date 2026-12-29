@@ -6,7 +6,7 @@ import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.exactText;
 import static com.codeborne.selenide.Selenide.$;
-import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
+import static io.github.abshpak.ui.support.UiConditions.NON_BLANK_TEXT;
 
 /**
  * Site header shown on every page.
@@ -27,7 +27,8 @@ public class HeaderComponent {
         return new LoginPage();
     }
 
-    public String userName() {
+    @Step("[ui] Получить имя пользователя из шапки")
+    public String getUserName() {
         return userMenu.shouldHave(NON_BLANK_TEXT).getText();
     }
 

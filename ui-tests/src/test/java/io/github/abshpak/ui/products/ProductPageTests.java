@@ -17,16 +17,16 @@ class ProductPageTests extends BaseUiTest {
     void shouldShowSameNameAndPriceWhenProductOpenedFromCatalog() {
         // Arrange
         var card = new HomePage().openPage().firstProductCard();
-        var expectedName = card.name();
-        var expectedPrice = card.price();
+        var expectedName = card.getName();
+        var expectedPrice = card.getPrice();
 
         // Act
         var productPage = card.open();
 
         // Assert
         assertSoftly(softly -> {
-            softly.assertThat(productPage.name()).isEqualTo(expectedName);
-            softly.assertThat(productPage.unitPrice()).isEqualByComparingTo(expectedPrice);
+            softly.assertThat(productPage.getName()).isEqualTo(expectedName);
+            softly.assertThat(productPage.getUnitPrice()).isEqualByComparingTo(expectedPrice);
         });
     }
 }

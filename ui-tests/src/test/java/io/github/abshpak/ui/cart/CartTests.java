@@ -24,7 +24,7 @@ class CartTests extends BaseUiTest {
     void shouldShowOneItemInCartWhenProductAdded() {
         // Arrange
         var productPage = new HomePage().openPage().firstInStockProductCard().open();
-        
+
         // Act
         productPage.addToCart();
 

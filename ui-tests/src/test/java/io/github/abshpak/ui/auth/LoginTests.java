@@ -25,14 +25,14 @@ class LoginTests extends BaseUiTest {
     void shouldShowCustomerNameWhenLoggedInThroughForm() {
         // Arrange
         var credentials = registeredCustomer();
-        var expectedName = customerSteps.fullNameOf(credentials);
+        var expectedName = customerSteps.getFullName(credentials);
 
         // Act
         var accountPage = new LoginPage().openPage().loginAs(credentials);
 
         // Assert
         accountPage.shouldBeOpened();
-        assertThat(accountPage.header().userName()).isEqualTo(expectedName);
+        assertThat(accountPage.header().getUserName()).isEqualTo(expectedName);
     }
 
     @Test
@@ -45,7 +45,7 @@ class LoginTests extends BaseUiTest {
         loginPage.loginWithInvalidCredentials(unknownUser());
 
         // Assert
-        assertThat(loginPage.errorMessage()).isEqualTo(INVALID_CREDENTIALS_MESSAGE);
+        assertThat(loginPage.getErrorMessage()).isEqualTo(INVALID_CREDENTIALS_MESSAGE);
     }
 
     @Test
@@ -53,7 +53,7 @@ class LoginTests extends BaseUiTest {
     void shouldOpenAccountWhenSessionPreparedThroughApi() {
         // Arrange
         var credentials = registeredCustomer();
-        var expectedName = customerSteps.fullNameOf(credentials);
+        var expectedName = customerSteps.getFullName(credentials);
         BrowserSession.loginAs(credentials);
 
         // Act
@@ -61,6 +61,6 @@ class LoginTests extends BaseUiTest {
 
         // Assert
         accountPage.shouldBeOpened();
-        assertThat(accountPage.header().userName()).isEqualTo(expectedName);
+        assertThat(accountPage.header().getUserName()).isEqualTo(expectedName);
     }
 }

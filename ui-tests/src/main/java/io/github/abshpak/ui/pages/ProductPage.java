@@ -1,12 +1,13 @@
 package io.github.abshpak.ui.pages;
 
 import com.codeborne.selenide.SelenideElement;
+import io.github.abshpak.ui.support.Prices;
 import io.qameta.allure.Step;
 
 import java.math.BigDecimal;
 
 import static com.codeborne.selenide.Selenide.$;
-import static io.github.abshpak.ui.pages.UiConditions.NON_BLANK_TEXT;
+import static io.github.abshpak.ui.support.UiConditions.NON_BLANK_TEXT;
 
 /**
  * Product details page.
@@ -23,11 +24,13 @@ public class ProductPage extends BasePage {
     private final SelenideElement unitPrice = $(UNIT_PRICE).as("Цена на странице товара");
     private final SelenideElement addToCartButton = $(ADD_TO_CART).as("Кнопка \"Add to cart\"");
 
-    public String name() {
+    @Step("[ui] Получить название на странице товара")
+    public String getName() {
         return productName.shouldHave(NON_BLANK_TEXT).getText();
     }
 
-    public BigDecimal unitPrice() {
+    @Step("[ui] Получить цену на странице товара")
+    public BigDecimal getUnitPrice() {
         return Prices.parse(unitPrice.shouldHave(NON_BLANK_TEXT).getText());
     }
 
