@@ -82,8 +82,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           mkdir -p target/allure-results
-          for module in api-tests ui-tests; do
-            if [ -d "$module/target/allure-results" ]; then
+          for module in api-tests grpc-tests ui-tests; do
+          if [ -d "$module/target/allure-results" ]; then
               cp -r "$module/target/allure-results/." target/allure-results/
             fi
           done

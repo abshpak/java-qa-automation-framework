@@ -10,6 +10,7 @@ public final class Features {
     public static final String BRANDS = "Бренды";
     public static final String CART = "Корзина";
     public static final String CHECKOUT = "Оформление заказа";
+    public static final String GRPC_CATALOG = "Каталог товаров, gRPC";
 
     private Features() {
     }
