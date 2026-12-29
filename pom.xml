@@ -15,6 +15,7 @@
     <modules>
         <module>core</module>
         <module>api-tests</module>
+        <module>grpc-tests</module>
         <module>ui-tests</module>
     </modules>
 
@@ -43,12 +44,15 @@
         <slf4j.version>2.0.20</slf4j.version>
         <logback.version>1.6.10</logback.version>
         <selenide.version>7.19.3</selenide.version>
-
+        <grpc.version>1.86.0</grpc.version>
+        <!-- Must match the version grpc-java is built with, not the latest one -->
+        <protobuf.version>3.25.9</protobuf.version>
         <!-- Plugins -->
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
         <versions-maven-plugin.version>2.25.1</versions-maven-plugin.version>
+        <protobuf-maven-plugin.version>5.1.14</protobuf-maven-plugin.version>
         <!-- Test selection: by default everything except learning examples (= regression) -->
         <excludedGroups>learning</excludedGroups>
         <!-- Allure 3 settings; CI overrides it with -Dallure.config.path=ci/allurerc.yml -->
@@ -123,6 +127,18 @@
                 <version>${selenide.version}</version>
             </dependency>
             <dependency>
+                <groupId>io.grpc</groupId>
+                <artifactId>grpc-bom</artifactId>
+                <version>${grpc.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.google.protobuf</groupId>
+                <artifactId>protobuf-java</artifactId>
+                <version>${protobuf.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.wiremock</groupId>
                 <artifactId>wiremock-standalone</artifactId>
                 <version>${wiremock.version}</version>
@@ -192,6 +208,11 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
                     <version>${maven-enforcer-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>io.github.ascopes</groupId>
+                    <artifactId>protobuf-maven-plugin</artifactId>
+                    <version>${protobuf-maven-plugin.version}</version>
                 </plugin>
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
