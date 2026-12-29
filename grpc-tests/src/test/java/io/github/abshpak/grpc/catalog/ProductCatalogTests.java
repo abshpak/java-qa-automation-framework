@@ -6,6 +6,7 @@ import io.github.abshpak.grpc.containers.ProductCatalogStand;
 import io.github.abshpak.grpc.contract.Product;
 import io.github.abshpak.grpc.data.CatalogProductData;
 import io.github.abshpak.grpc.data.CatalogSearchData;
+import io.github.abshpak.grpc.db.CatalogProductsDao;
 import io.grpc.ManagedChannel;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.AfterAll;
@@ -37,11 +38,13 @@ class ProductCatalogTests {
 
     private static ManagedChannel channel;
     private static ProductCatalogClient catalog;
+    private static CatalogProductsDao productsDao;
 
     @BeforeAll
-    static void openChannel() {
+    static void connectToStand() {
         channel = GrpcChannels.plaintext(STAND.host(), STAND.port());
         catalog = new ProductCatalogClient(channel);
+        productsDao = new CatalogProductsDao(STAND.jdbcTemplate());
     }
 
     @AfterAll
@@ -60,6 +63,27 @@ class ProductCatalogTests {
             softly.assertThat(product.getId()).isEqualTo(TELESCOPE.getId());
             softly.assertThat(product.getName()).isEqualTo(TELESCOPE.getProductName());
             softly.assertThat(toBigDecimal(product.getPriceUsd())).isEqualByComparingTo(TELESCOPE.getPrice());
+        });
+    }
+
+    @ParameterizedTest(name = "({0})")
+    @EnumSource
+    @DisplayName("Ответ сервиса совпадает с записью в базе")
+    void shouldReturnSameDataAsDatabaseWhenProductRequested(CatalogProductData productData) {
+        // Arrange
+        var expectedRow = productsDao.findById(productData.getId()).orElseThrow();
+
+        // Act
+        var product = catalog.getProduct(productData.getId());
+
+        // Assert
+        assertSoftly(softly -> {
+            softly.assertThat(product.getId()).isEqualTo(expectedRow.id());
+            softly.assertThat(product.getName()).isEqualTo(expectedRow.name());
+            softly.assertThat(product.getDescription()).isEqualTo(expectedRow.description());
+            softly.assertThat(product.getPriceUsd().getCurrencyCode()).isEqualTo(expectedRow.currencyCode());
+            softly.assertThat(product.getPriceUsd().getUnits()).isEqualTo(expectedRow.priceUnits());
+            softly.assertThat(product.getPriceUsd().getNanos()).isEqualTo(expectedRow.priceNanos());
         });
     }
 

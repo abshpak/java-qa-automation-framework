@@ -3,6 +3,8 @@ package io.github.abshpak.grpc.containers;
 import com.github.dockerjava.api.model.HealthCheck;
 import io.github.abshpak.core.config.ContainersConfig;
 import org.aeonbits.owner.ConfigFactory;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.Network;
 import org.testcontainers.containers.wait.strategy.Wait;
@@ -66,6 +68,14 @@ public class ProductCatalogStand implements Startable {
 
     public int port() {
         return catalog.getMappedPort(GRPC_PORT);
+    }
+
+    /**
+     * Direct access to the database of the service, to compare its answers with the stored data.
+     */
+    public JdbcTemplate jdbcTemplate() {
+        return new JdbcTemplate(new DriverManagerDataSource(
+                database.getJdbcUrl(), database.getUsername(), database.getPassword()));
     }
 
     private String connectionString() {
