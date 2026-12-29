@@ -17,8 +17,10 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import static io.github.abshpak.core.testing.Features.GRPC_CATALOG;
 import static io.github.abshpak.core.testing.Tags.GRPC;
+import static io.github.abshpak.grpc.data.CatalogProductData.MISSING_PRODUCT_ID;
 import static io.github.abshpak.grpc.data.CatalogProductData.TELESCOPE;
 import static io.github.abshpak.grpc.support.MoneyMapper.toBigDecimal;
+import static io.grpc.Status.Code.NOT_FOUND;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
@@ -56,6 +58,16 @@ class ProductCatalogTests {
             softly.assertThat(product.getName()).isEqualTo(TELESCOPE.getProductName());
             softly.assertThat(toBigDecimal(product.getPriceUsd())).isEqualByComparingTo(TELESCOPE.getPrice());
         });
+    }
+
+    @Test
+    @DisplayName("Для несуществующего товара возвращается NOT_FOUND")
+    void shouldReturnNotFoundWhenProductDoesNotExist() {
+        // Act
+        var actualCode = catalog.getProductStatusCode(MISSING_PRODUCT_ID);
+
+        // Assert
+        assertThat(actualCode).isEqualTo(NOT_FOUND);
     }
 
     @Test

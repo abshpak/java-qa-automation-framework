@@ -16,6 +16,8 @@ public enum CatalogProductData {
     BINOCULARS("binoculars-id", "Test Binoculars", "209.95"),
     FLASHLIGHT("flashlight-id", "Test Flashlight", "57.08");
 
+    public static final String MISSING_PRODUCT_ID = "no-such-id";
+
     private final String id;
     private final String productName;
     private final BigDecimal price;

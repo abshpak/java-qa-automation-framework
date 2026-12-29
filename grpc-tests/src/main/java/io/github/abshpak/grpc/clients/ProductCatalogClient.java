@@ -6,6 +6,8 @@ import io.github.abshpak.grpc.contract.Product;
 import io.github.abshpak.grpc.contract.ProductCatalogServiceGrpc;
 import io.github.abshpak.grpc.contract.ProductCatalogServiceGrpc.ProductCatalogServiceBlockingStub;
 import io.grpc.Channel;
+import io.grpc.Status;
+import io.grpc.StatusRuntimeException;
 import io.qameta.allure.Step;
 
 import java.time.Duration;
@@ -30,6 +32,19 @@ public class ProductCatalogClient {
                 .setId(productId)
                 .build();
         return stubWithDeadline().getProduct(request);
+    }
+
+    /**
+     * Requests a product without expecting success, for negative checks.
+     */
+    @Step("[grpc] Запросить товар {productId} и получить статус ответа")
+    public Status.Code getProductStatusCode(String productId) {
+        try {
+            getProduct(productId);
+            return Status.Code.OK;
+        } catch (StatusRuntimeException error) {
+            return error.getStatus().getCode();
+        }
     }
 
     @Step("[grpc] Получить список товаров")
