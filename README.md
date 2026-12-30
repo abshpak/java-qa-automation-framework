@@ -74,7 +74,8 @@ flowchart LR
     GT[gRPC tests] --> GC[gRPC client]
     GC --> CS[(Product catalog service)]
     GT --> GD[DAO]
-    GD --> PG[(PostgreSQL)]```
+    GD --> PG[(PostgreSQL)]
+```
 
 | Module       | Contents                                                                                               |
 |--------------|--------------------------------------------------------------------------------------------------------|
@@ -117,7 +118,7 @@ Plus 8 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) checks
    docker compose -f docker-compose.prod.yml exec laravel-api php artisan migrate:fresh --seed
    ```
 
-The API is then available at `http://localhost:8091` and the UI at `http://localhost:4200`.
+   The API is then available at `http://localhost:8091` and the UI at `http://localhost:4200`.
 
 2. Run the tests (use `mvnw.cmd` on Windows):
 
