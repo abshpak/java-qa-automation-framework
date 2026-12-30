@@ -11,8 +11,8 @@ import static io.restassured.RestAssured.given;
 @RequiredArgsConstructor
 public class UsersApiRaw {
 
-    public static final String LOGIN_PATH = "/users/login";
-    public static final String CURRENT_USER_PATH = "/users/me";
+    private static final String LOGIN_PATH = "/users/login";
+    private static final String CURRENT_USER_PATH = "/users/me";
 
     private final ToolshopSpecProvider spec;
 

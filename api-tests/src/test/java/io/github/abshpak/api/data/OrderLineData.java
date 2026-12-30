@@ -15,4 +15,12 @@ public record OrderLineData(ProductDto product, int quantity) {
     public BigDecimal amount() {
         return product.getPrice().multiply(BigDecimal.valueOf(quantity));
     }
+
+    /**
+     * Shown in the report.
+     */
+    @Override
+    public String toString() {
+        return product.getName() + " × " + quantity;
+    }
 }

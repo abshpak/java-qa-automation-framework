@@ -16,6 +16,7 @@ public class ProductsApiRaw {
     public static final String SORT_PARAM = "sort";
     public static final String BETWEEN_PARAM = "between";
     public static final String CATEGORY_SLUG_PARAM = "by_category_slug";
+    
     private final ToolshopSpecProvider spec;
 
     @Step("[api] Отправить запрос GET " + PRODUCTS_PATH)

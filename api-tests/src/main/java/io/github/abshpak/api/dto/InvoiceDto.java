@@ -22,7 +22,6 @@ public class InvoiceDto {
     private String invoiceNumber;
     private BigDecimal subtotal;
     private BigDecimal total;
-    private String status;
     @JsonProperty("invoicelines")
     private List<InvoiceLineDto> invoiceLines;
 }

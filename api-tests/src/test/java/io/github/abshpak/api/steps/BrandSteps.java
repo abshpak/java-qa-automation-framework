@@ -22,24 +22,26 @@ public class BrandSteps {
     private final ToolshopService toolshopService;
     private final List<String> createdBrandIds = new ArrayList<>();
 
-    @Step("Создать тестовый бренд")
+    @Step("Создать тестовый бренд \"{request.name}\"")
     public BrandDto createBrand(BrandRequestDto request) {
         var brand = toolshopService.brands().createBrand(request);
         createdBrandIds.add(brand.getId());
         return brand;
     }
 
-    @Step("Удалить бренд как администратор")
+    @Step("Удалить бренд {brandId} как администратор")
     public void deleteBrand(String brandId) {
         toolshopService.brands().deleteBrand(brandId);
         createdBrandIds.remove(brandId);
     }
 
+    @Step("Удалить бренды, созданные тестом")
     public void deleteCreatedBrands() {
         createdBrandIds.forEach(toolshopService.brands()::deleteBrand);
         createdBrandIds.clear();
     }
 
+    @Step("Удалить оставшиеся тестовые бренды")
     public void deleteLeftoverTestBrands() {
         toolshopService.brands().getBrands().stream()
                 .filter(BrandsTestData::isTestBrand)

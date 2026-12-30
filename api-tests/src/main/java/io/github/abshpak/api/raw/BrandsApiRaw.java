@@ -11,8 +11,8 @@ import static io.restassured.RestAssured.given;
 @RequiredArgsConstructor
 public class BrandsApiRaw {
 
-    public static final String BRANDS_PATH = "/brands";
-    public static final String BRAND_BY_ID_PATH = "/brands/{brandId}";
+    private static final String BRANDS_PATH = "/brands";
+    private static final String BRAND_BY_ID_PATH = "/brands/{brandId}";
 
     private final ToolshopSpecProvider spec;
 

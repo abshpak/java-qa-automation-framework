@@ -25,7 +25,7 @@ import static org.assertj.core.api.Assertions.tuple;
  */
 public final class CheckoutTestData {
 
-    public static final String CASH_ON_DELIVERY = "cash-on-delivery";
+    private static final String CASH_ON_DELIVERY = "cash-on-delivery";
     public static final String CITY_REQUIRED_MESSAGE = "The billing city field is required.";
     public static final String DOCUMENT_COMPLETED = "COMPLETED";
     public static final String FOREIGN_INVOICE_PDF_DEFECT =

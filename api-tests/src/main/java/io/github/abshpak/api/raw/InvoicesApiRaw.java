@@ -11,12 +11,13 @@ import static io.restassured.RestAssured.given;
 @RequiredArgsConstructor
 public class InvoicesApiRaw {
 
-    public static final String INVOICES_PATH = "/invoices";
-    public static final String INVOICE_BY_ID_PATH = "/invoices/{invoiceId}";
-    // Toolshop names this path parameter {id}, but expects the invoice number (INV-...), not the id
-    public static final String INVOICE_DOCUMENT_STATUS_PATH = "/invoices/{invoiceNumber}/download-pdf-status";
-    public static final String INVOICE_PDF_PATH = "/invoices/{invoiceNumber}/download-pdf";
     public static final String PDF_CONTENT_TYPE = "application/pdf";
+    private static final String INVOICES_PATH = "/invoices";
+    private static final String INVOICE_BY_ID_PATH = "/invoices/{invoiceId}";
+    // Toolshop names this path parameter {id}, but expects the invoice number (INV-...), not the id
+    private static final String INVOICE_DOCUMENT_STATUS_PATH = "/invoices/{invoiceNumber}/download-pdf-status";
+    private static final String INVOICE_PDF_PATH = "/invoices/{invoiceNumber}/download-pdf";
+
     private final ToolshopSpecProvider spec;
 
     @Step("[api] Отправить запрос POST " + INVOICES_PATH)

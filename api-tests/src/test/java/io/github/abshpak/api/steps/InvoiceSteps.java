@@ -1,6 +1,7 @@
 package io.github.abshpak.api.steps;
 
 import io.github.abshpak.api.services.ToolshopService;
+import io.qameta.allure.Param;
 import io.qameta.allure.Step;
 import lombok.RequiredArgsConstructor;
 
@@ -9,6 +10,7 @@ import static io.github.abshpak.api.data.CheckoutTestData.DOCUMENT_GENERATION_TI
 import static io.github.abshpak.api.data.CheckoutTestData.DOCUMENT_POLL_INTERVAL;
 import static io.github.abshpak.api.data.CheckoutTestData.invoiceFor;
 import static io.github.abshpak.api.data.CheckoutTestData.orderOf;
+import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
@@ -29,14 +31,14 @@ public class InvoiceSteps {
      * @return the invoice number (INV-...)
      */
     @Step("Оформить заказ из одного товара от имени покупателя")
-    public String placeOrderAs(ToolshopService customer) {
+    public String placeOrderAs(@Param(mode = HIDDEN) ToolshopService customer) {
         var cartId = cartSteps.createCartWith(orderOf(toolshop.products().getProducts().getData(), 1));
         var request = invoiceFor(cartId, customer.users().getCurrentUser().getAddress());
         return customer.invoices().createInvoice(request).getInvoiceNumber();
     }
 
     @Step("Дождаться, когда фоновая задача сформирует PDF счета {invoiceNumber}")
-    public void awaitDocumentCompleted(ToolshopService customer, String invoiceNumber) {
+    public void awaitDocumentCompleted(@Param(mode = HIDDEN) ToolshopService customer, String invoiceNumber) {
         await("PDF счета " + invoiceNumber + " сформирован")
                 .atMost(DOCUMENT_GENERATION_TIMEOUT)
                 .pollInterval(DOCUMENT_POLL_INTERVAL)

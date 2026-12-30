@@ -11,8 +11,8 @@ import static io.restassured.RestAssured.given;
 @RequiredArgsConstructor
 public class CartsApiRaw {
 
-    public static final String CARTS_PATH = "/carts";
-    public static final String CART_BY_ID_PATH = "/carts/{cartId}";
+    private static final String CARTS_PATH = "/carts";
+    private static final String CART_BY_ID_PATH = "/carts/{cartId}";
 
     private final ToolshopSpecProvider spec;
 

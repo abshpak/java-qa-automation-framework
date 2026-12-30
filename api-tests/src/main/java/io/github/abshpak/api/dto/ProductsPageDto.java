@@ -20,15 +20,4 @@ public class ProductsPageDto {
     private Integer currentPage;
 
     private List<ProductDto> data;
-
-    private Integer from;
-    private Integer to;
-
-    @JsonProperty("last_page")
-    private Integer lastPage;
-
-    @JsonProperty("per_page")
-    private Integer perPage;
-
-    private Integer total;
 }

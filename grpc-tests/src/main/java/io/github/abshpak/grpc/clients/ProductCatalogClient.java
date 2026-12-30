@@ -29,10 +29,7 @@ public class ProductCatalogClient {
 
     @Step("[grpc] Получить товар {productId}")
     public Product getProduct(String productId) {
-        var request = GetProductRequest.newBuilder()
-                .setId(productId)
-                .build();
-        return stubWithDeadline().getProduct(request);
+        return requestProduct(productId);
     }
 
     /**
@@ -41,7 +38,7 @@ public class ProductCatalogClient {
     @Step("[grpc] Запросить товар {productId} и получить статус ответа")
     public Status.Code getProductStatusCode(String productId) {
         try {
-            getProduct(productId);
+            requestProduct(productId);
             return Status.Code.OK;
         } catch (StatusRuntimeException error) {
             return error.getStatus().getCode();
@@ -63,6 +60,13 @@ public class ProductCatalogClient {
         return stubWithDeadline()
                 .searchProducts(request)
                 .getResultsList();
+    }
+
+    private Product requestProduct(String productId) {
+        var request = GetProductRequest.newBuilder()
+                .setId(productId)
+                .build();
+        return stubWithDeadline().getProduct(request);
     }
 
     // A deadline is a moment in time, not a duration, so every call needs a new one

@@ -13,7 +13,5 @@ import lombok.NoArgsConstructor;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class CategoryDto {
 
-    private String id;
-    private String name;
     private String slug;
 }
