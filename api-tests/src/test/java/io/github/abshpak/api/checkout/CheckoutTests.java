@@ -29,7 +29,7 @@ class CheckoutTests extends BaseApiTest {
 
     @Test
     @DisplayName("Сумма счета равна сумме позиций корзины по ценам каталога")
-    void shouldCalculateInvoiceTotalFromCatalogPrices() {
+    void shouldCalculateTotalFromCatalogPricesWhenInvoiceCreated() {
         // Arrange
         var customer = asCustomer();
         var order = orderOf(toolshop.products().getProducts().getData(), 2, 1);

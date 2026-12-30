@@ -22,7 +22,7 @@ API and UI tests with `-Denv=local` need a running Toolshop stand. The gRPC modu
 ## Architecture
 
 - REST: test -> `ToolshopService` -> client -> raw request. Tests never call clients' raw classes or REST Assured.
-  The only exception is `ProductsApiLearningTest`: a layer-free example for comparison, excluded from default runs.
+  The only exception is `ProductsApiLearningTests`: a layer-free example for comparison, excluded from default runs.
 - gRPC: test -> client -> generated stub. The stub plays the role of the raw layer.
 - Database: SQL lives only in DAO classes.
 - UI: tests call page object methods and never touch Selenide elements. Elements are private fields with `.as("...")`.
@@ -32,7 +32,9 @@ API and UI tests with `-Denv=local` need a running Toolshop stand. The gRPC modu
 - Structure: Arrange, Act, Assert, marked with comments.
 - Tests contain only the scenario. Constants and data builders go to `*TestData` and `*Data` classes,
   repeated preparation goes to `*Steps` classes.
-- Method names: `shouldDoSomethingWhenCondition`.
+- Test method names: `shouldDoSomethingWhenCondition`. Test class names end with `Tests`.
+- Methods that request data or read it from a page start with `get`: `getBrand()`, `getUnitPrice()`.
+  Methods that only return a part of an object do not: `header()`, `toolshop.brands()`.
 - `@DisplayName` and `@Step` texts are in Russian, without the letter "ё".
 - Same actions with different data: one parameterized test. Different actions: separate tests, no `if` inside a test.
 - Every test cleans up the data it creates, also when it fails.

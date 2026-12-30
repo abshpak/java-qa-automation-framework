@@ -26,4 +26,3 @@ public interface ContainersConfig extends Config {
     @Key(PRODUCT_CATALOG_IMAGE_KEY)
     String productCatalogImage();
 }
-

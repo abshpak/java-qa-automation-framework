@@ -19,7 +19,7 @@ class ProductsFilterTests extends BaseApiTest {
     @ParameterizedTest(name = "({0})")
     @EnumSource
     @DisplayName("Каталог сортируется по цене и названию")
-    void shouldReturnProductsInRequestedOrder(ProductSortData sort) {
+    void shouldReturnProductsInRequestedOrderWhenSorted(ProductSortData sort) {
         // Act
         var products = toolshop.products().getProductsSortedBy(sort.getQueryValue()).getData();
 
@@ -31,8 +31,8 @@ class ProductsFilterTests extends BaseApiTest {
 
     @ParameterizedTest(name = "({0})")
     @EnumSource
-    @DisplayName("Фильтр по цене включает обе границы")
-    void shouldIncludeBothBoundariesWhenFilteringByPrice(PriceRangeData range) {
+    @DisplayName("Фильтр по цене возвращает только товары в диапазоне, включая границы")
+    void shouldReturnOnlyProductsInRangeWhenFilteringByPrice(PriceRangeData range) {
         // Arrange
         var product = anyProduct();
         var minPrice = range.minFor(product.getPrice());
@@ -67,4 +67,3 @@ class ProductsFilterTests extends BaseApiTest {
         return toolshop.products().getProducts().getData().getFirst();
     }
 }
-

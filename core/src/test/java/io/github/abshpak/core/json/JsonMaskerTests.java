@@ -8,7 +8,7 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class JsonMaskerTest {
+class JsonMaskerTests {
 
     private static final Set<String> SENSITIVE_FIELDS = Set.of("password", "token");
 
@@ -16,7 +16,7 @@ class JsonMaskerTest {
 
     @Test
     @DisplayName("Секретное поле маскируется, остальные остаются как были")
-    void shouldMaskSensitiveFieldAndKeepOthers() throws Exception {
+    void shouldMaskOnlySensitiveFieldWhenBodyIsJson() throws Exception {
         // Arrange
         var body = """
                 {"email": "user@example.com", "password": "secret"}
@@ -32,7 +32,7 @@ class JsonMaskerTest {
 
     @Test
     @DisplayName("Секретные поля маскируются во вложенных объектах и массивах")
-    void shouldMaskSensitiveFieldsInNestedObjectsAndArrays() throws Exception {
+    void shouldMaskSensitiveFieldsWhenTheyAreNested() throws Exception {
         // Arrange
         var body = """
                 {"data": [{"name": "first", "token": "abc"}]}

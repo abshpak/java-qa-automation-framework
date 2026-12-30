@@ -7,8 +7,8 @@ import org.junit.jupiter.api.util.SetSystemProperty;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SetSystemProperty(key = Environments.PROPERTY, value = ProjectConfigTest.TEST_ENV)
-class ProjectConfigTest {
+@SetSystemProperty(key = Environments.PROPERTY, value = ProjectConfigTests.TEST_ENV)
+class ProjectConfigTests {
 
     static final String TEST_ENV = "test";
     private static final String OVERRIDE_BASE_URL = "https://override.example.com";

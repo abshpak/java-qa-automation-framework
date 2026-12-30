@@ -55,7 +55,7 @@ class InvoiceDocumentTests extends BaseApiTest {
     @Disabled("Дефект Toolshop: любой покупатель скачивает PDF чужого счета, " + FOREIGN_INVOICE_PDF_DEFECT)
     @Link(name = "Toolshop #866", url = FOREIGN_INVOICE_PDF_DEFECT)
     @DisplayName("Покупатель не может скачать PDF чужого счета")
-    void shouldNotDownloadInvoicePdfOfAnotherCustomer() {
+    void shouldRejectPdfDownloadWhenInvoiceBelongsToAnotherCustomer() {
         // Arrange
         var owner = asCustomer();
         var invoiceNumber = invoiceSteps.placeOrderAs(owner);

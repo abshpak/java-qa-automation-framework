@@ -45,7 +45,7 @@ public final class JsonMasker {
             maskNode(root, sensitiveFields);
             return MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(root);
         } catch (JsonProcessingException notJson) {
-            // Тело не JSON (HTML, текст): секретных полей в нем не ищем, отчет не должен ронять тест.
+            // Not JSON (HTML or plain text): there are no fields to mask, and a report must not fail a test
             return body;
         }
     }

@@ -5,8 +5,10 @@
 
 [English](README.md) | **Русский**
 
-Фреймворк автотестов API, UI и базы данных для [Toolshop](https://github.com/testsmith-io/practice-software-testing) -
-открытого демо-интернет-магазина. На каждый push полный набор тестов запускается в GitHub Actions против магазина,
+Фреймворк автотестов API, UI, базы данных и gRPC
+для [Toolshop](https://github.com/testsmith-io/practice-software-testing), открытого демо-интернет-магазина,
+и сервиса каталога товаров из [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo). На каждый push
+полный набор тестов запускается в GitHub Actions против магазина,
 развернутого в Docker, а отчет Allure с quality gate публикуется на GitHub Pages.
 
 **Живой отчет:** https://abshpak.github.io/java-qa-automation-framework/
@@ -68,6 +70,10 @@ flowchart LR
     R --> API[(Toolshop API)]
     SE --> UI[(Toolshop UI)]
     D --> DB[(MariaDB)]
+    GT[gRPC-тесты] --> GC[gRPC-клиент]
+    GC --> CS[(Сервис каталога товаров)]
+    GT --> GD[DAO]
+    GD --> PG[(PostgreSQL)]
 ```
 
 | Модуль       | Что внутри                                                                          |
@@ -90,7 +96,7 @@ flowchart LR
 | Доступ к базе данных                                  |     |    | 3 Testcontainers |
 | Каталог товаров по gRPC (OpenTelemetry Demo)          |     |    | 11 gRPC          |
 
-Плюс 10 unit-тестов модуля `core`. Набор smoke (`@Tag("smoke")`) проверяет, что окружение живо.
+Плюс 8 unit-тестов модуля `core`. Набор smoke (`@Tag("smoke")`) проверяет, что окружение живо.
 
 ## Найденные дефекты Toolshop
 

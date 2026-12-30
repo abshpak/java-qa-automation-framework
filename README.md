@@ -4,9 +4,11 @@
 [![Allure Report](https://img.shields.io/badge/Allure-live%20report-orange)](https://abshpak.github.io/java-qa-automation-framework/)
 **English** | [Русский](README.ru.md)
 
-API, UI and database test automation framework
+API, UI, database and gRPC test automation framework
 for [Toolshop](https://github.com/testsmith-io/practice-software-testing),
-an open-source demo e-commerce application. Every push runs the full suite in GitHub Actions against a dockerized
+an open-source demo e-commerce application, and the product catalog service
+of the [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo). Every push runs the full suite in
+GitHub Actions against a dockerized
 instance of the shop and publishes an Allure report with a quality gate.
 
 **Live report:** https://abshpak.github.io/java-qa-automation-framework/
@@ -17,7 +19,7 @@ instance of the shop and publishes an Allure report with a quality gate.
   classes built on REST Assured. Authentication is an immutable copy of the service: `toolshop.withToken(token)`.
 - **Modern Selenide page objects.** Elements are private fields with human-readable aliases
   (`$(...).as("Cart counter in the header")`), so failures and report steps read like plain English.
-  Tests never touch Selenide elements — they call page methods and assert on returned data.
+  Tests never touch Selenide elements - they call page methods and assert on returned data.
 - **UI tests prepared through the API.** Sessions are created by logging in through the API and putting the JWT into
   browser storage; only one dedicated test covers the login form. Expected values come from the API, not hard-coded
   strings.
@@ -31,7 +33,7 @@ instance of the shop and publishes an Allure report with a quality gate.
 - **Isolated component tests.** The API client is tested against WireMock (embedded and in Docker),
   the DAO layer against a disposable MariaDB in Testcontainers.
 - **Reproducible CI.** The stand is pinned to an exact commit and image digests; an arm64-only image runs under QEMU.
-- **Quality gate.** The build fails on any failed test or if fewer tests ran than expected — this catches silently
+- **Quality gate.** The build fails on any failed test or if fewer tests ran than expected. This catches silently
   skipped or filtered-out tests that a green Maven build would hide.
 
 ## Tech stack
@@ -69,7 +71,10 @@ flowchart LR
     R --> API[(Toolshop API)]
     SE --> UI[(Toolshop UI)]
     D --> DB[(MariaDB)]
-```
+    GT[gRPC tests] --> GC[gRPC client]
+    GC --> CS[(Product catalog service)]
+    GT --> GD[DAO]
+    GD --> PG[(PostgreSQL)]```
 
 | Module       | Contents                                                                                               |
 |--------------|--------------------------------------------------------------------------------------------------------|
@@ -91,7 +96,7 @@ flowchart LR
 | Database access                                   |     |    | 3 Testcontainers |
 | gRPC product catalog (OpenTelemetry Demo)         |     |    | 11 gRPC          |
 
-Plus 10 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) checks that the environment is alive.
+Plus 8 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) checks that the environment is alive.
 
 ## Defects found in Toolshop
 
@@ -112,7 +117,7 @@ Plus 10 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) check
    docker compose -f docker-compose.prod.yml exec laravel-api php artisan migrate:fresh --seed
    ```
 
-   The API is then available at `http://localhost:8091` and the UI at `http://localhost:4200`.
+The API is then available at `http://localhost:8091` and the UI at `http://localhost:4200`.
 
 2. Run the tests (use `mvnw.cmd` on Windows):
 
@@ -140,7 +145,7 @@ On every push and pull request, [GitHub Actions](.github/workflows/tests.yml):
 2. starts the stand in Docker, seeds the database and waits until the API and the UI respond;
 3. runs all modules with Chrome in headless mode, passing credentials from repository secrets;
 4. merges the Allure results of all modules and checks the quality gate;
-5. publishes the report to GitHub Pages from `main` — also when tests fail, because that is when it is needed most.
+5. publishes the report to GitHub Pages from `main`, also when tests fail, because that is when it is needed most.
 
 ## Notes
 

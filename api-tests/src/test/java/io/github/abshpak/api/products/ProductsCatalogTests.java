@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature(PRODUCTS)
 @Tag(SMOKE)
-class GetProductsTests extends BaseApiTest {
+class ProductsCatalogTests extends BaseApiTest {
 
     @Test
     @DisplayName("Первая страница каталога содержит товары с id и ценой")

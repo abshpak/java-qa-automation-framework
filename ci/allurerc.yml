@@ -1,4 +1,4 @@
-# Allure 3 settings for the combined CI report (API + UI).
+# Allure 3 settings for the combined CI report (API + gRPC + UI).
 # Same grouping as the root allurerc.yml, plus the quality gate.
 plugins:
   awesome:

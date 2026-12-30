@@ -19,15 +19,15 @@ import static org.hamcrest.Matchers.not;
 import static org.springframework.http.HttpStatus.OK;
 
 /**
- * Учебный пример: REST Assured напрямую, без слоев фреймворка.
- * Показывает "сырой" запрос given/when/then для сравнения с
- * {@link io.github.abshpak.api.products.GetProductsTests},
- * где тот же запрос идет через Service → Client → Raw.
- * В рабочих тестах REST Assured напрямую не используется.
+ * Learning example: REST Assured used directly, without the framework layers.
+ * Compare this raw given/when/then request with
+ * {@link io.github.abshpak.api.products.ProductsCatalogTests},
+ * where the same request goes through the service, the client and the raw request class.
+ * Regular tests never use REST Assured directly.
  */
 @Tag(LEARNING)
 @Feature(LEARNING)
-class ProductsApiLearningTest {
+class ProductsApiLearningTests {
 
     private final ProjectConfig config = ConfigFactory.create(ProjectConfig.class);
 

@@ -13,8 +13,8 @@ public enum PriceRangeData {
     EXACT_PRICE("обе границы равны цене: товар найден", "0.00", "0.00", true),
     FROM_PRICE("нижняя граница равна цене: товар найден", "0.00", "0.10", true),
     UP_TO_PRICE("верхняя граница равна цене: товар найден", "-0.10", "0.00", true),
-    ABOVE_PRICE("диапазон на копейку выше цены: товар не найден", "0.01", "0.10", false),
-    BELOW_PRICE("диапазон на копейку ниже цены: товар не найден", "-0.10", "-0.01", false);
+    ABOVE_PRICE("диапазон на цент выше цены: товар не найден", "0.01", "0.10", false),
+    BELOW_PRICE("диапазон на цент ниже цены: товар не найден", "-0.10", "-0.01", false);
 
     private final String description;
     private final BigDecimal minOffset;
