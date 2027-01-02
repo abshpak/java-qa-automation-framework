@@ -43,7 +43,7 @@ instance of the shop and publishes an Allure report with a quality gate.
 | Language & build          | Java 21, Maven (wrapper), multi-module                        |
 | Test framework            | JUnit 6, AssertJ (incl. soft assertions)                      |
 | API                       | REST Assured 7, Jackson, Lombok                               |
-| UI                        | Selenide 7, Chrome (headless in CI)                           |
+| UI                        | Selenide 7, Chrome (headless in CI, phone emulation)          |
 | gRPC                      | grpc-java, Protobuf, PostgreSQL                               |
 | Kafka                     | kafka-clients, Protobuf, Awaitility, PostgreSQL               |
 | Database                  | Spring JDBC (`JdbcTemplate`), MariaDB                         |
@@ -96,9 +96,9 @@ flowchart LR
 
 | Feature                                             | API | UI | Other            |
 |-----------------------------------------------------|-----|----|------------------|
-| Authentication                                      | 4   | 4  |                  |
+| Authentication                                      | 4   | 5  |                  |
 | Brands (CRUD, roles, conflicts, validation)         | 19  |    |                  |
-| Product catalog, search, sorting and filters        | 14  | 3  |                  |
+| Product catalog, search, sorting and filters        | 14  | 4  |                  |
 | Cart                                                |     | 1  |                  |
 | Checkout, invoice totals and invoice PDF download   | 3   | 1  |                  |
 | API client behaviour (errors, timeouts)             |     |    | 5 WireMock       |

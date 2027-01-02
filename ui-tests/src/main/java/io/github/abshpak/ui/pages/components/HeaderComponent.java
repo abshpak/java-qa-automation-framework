@@ -5,6 +5,7 @@ import io.github.abshpak.ui.pages.CheckoutPage;
 import io.github.abshpak.ui.pages.LoginPage;
 import io.qameta.allure.Step;
 
+import static com.codeborne.selenide.Condition.cssClass;
 import static com.codeborne.selenide.Condition.exactText;
 import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Selenide.$;
@@ -19,11 +20,17 @@ public class HeaderComponent {
     private static final String USER_MENU = "[data-test='nav-menu']";
     private static final String CART_QUANTITY = "[data-test='cart-quantity']";
     private static final String CART = "[data-test='nav-cart']";
+    private static final String MENU_TOGGLE = ".navbar-toggler";
+    private static final String MENU = "#navbarSupportedContent";
+    // Bootstrap adds this class when the opening animation is over
+    private static final String OPENED = "show";
 
     private final SelenideElement signInLink = $(SIGN_IN).as("Ссылка \"Sign in\" в шапке");
     private final SelenideElement userMenu = $(USER_MENU).as("Меню пользователя в шапке");
     private final SelenideElement cartQuantity = $(CART_QUANTITY).as("Счетчик товаров в корзине (шапка)");
     private final SelenideElement cartLink = $(CART).as("Ссылка на корзину в шапке");
+    private final SelenideElement menuToggle = $(MENU_TOGGLE).as("Кнопка мобильного меню");
+    private final SelenideElement menu = $(MENU).as("Меню в шапке");
 
     @Step("[ui] Нажать \"Sign in\" в шапке")
     public LoginPage signIn() {
@@ -54,6 +61,17 @@ public class HeaderComponent {
     @Step("[ui] Проверить, что корзина пуста")
     public HeaderComponent shouldHaveEmptyCart() {
         cartLink.shouldNot(exist);
+        return this;
+    }
+
+
+    /**
+     * On narrow screens the header links are hidden behind the menu button.
+     */
+    @Step("[ui] Открыть мобильное меню")
+    public HeaderComponent openMenu() {
+        menuToggle.click();
+        menu.shouldHave(cssClass(OPENED));
         return this;
     }
 }

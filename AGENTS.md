@@ -29,6 +29,7 @@ API and UI tests with `-Denv=local` need a running Toolshop stand. The gRPC and 
   To prove that a message was skipped, send a valid order after it and wait for that order.
 - Database: SQL lives only in DAO classes.
 - UI: tests call page object methods and never touch Selenide elements. Elements are private fields with `.as("...")`.
+- Mobile layout: extend `BaseMobileUiTest`. Test only what differs from the desktop layout.
 
 ## Tests
 
