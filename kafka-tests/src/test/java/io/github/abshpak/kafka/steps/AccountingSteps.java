@@ -1,12 +1,18 @@
 package io.github.abshpak.kafka.steps;
 
+import io.github.abshpak.kafka.contract.OrderResult;
 import io.github.abshpak.kafka.db.AccountingDao;
+import io.qameta.allure.Param;
 import io.qameta.allure.Step;
 import lombok.RequiredArgsConstructor;
 import org.awaitility.Durations;
 
 import java.time.Duration;
 
+import static io.github.abshpak.kafka.data.OrderTestData.expectedItemsOf;
+import static io.github.abshpak.kafka.data.OrderTestData.expectedShippingOf;
+import static io.qameta.allure.model.Parameter.Mode.HIDDEN;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.awaitility.Awaitility.await;
 
 /**
@@ -26,5 +32,16 @@ public class AccountingSteps {
                 .atMost(PROCESSING_TIMEOUT)
                 .pollInterval(Durations.FIVE_HUNDRED_MILLISECONDS)
                 .until(() -> accountingDao.findShipping(orderId).isPresent());
+    }
+
+
+    @Step("Проверить, что товары и доставка в базе совпадают с заказом")
+    public void shouldBeStoredExactlyAs(@Param(mode = HIDDEN) OrderResult order) {
+        var actualItems = accountingDao.findItems(order.getOrderId());
+        var actualShipping = accountingDao.findShipping(order.getOrderId());
+        assertSoftly(softly -> {
+            softly.assertThat(actualItems).containsExactlyInAnyOrderElementsOf(expectedItemsOf(order));
+            softly.assertThat(actualShipping).contains(expectedShippingOf(order));
+        });
     }
 }

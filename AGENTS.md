@@ -1,6 +1,6 @@
 # Rules for AI assistants
 
-Test automation framework: API, UI, database and gRPC tests. Java 21, Maven, JUnit 6.
+Test automation framework: API, UI, database, gRPC and Kafka tests. Java 21, Maven, JUnit 6.
 See `README.md` for the architecture and the full tech stack.
 
 ## Modules
@@ -9,6 +9,7 @@ See `README.md` for the architecture and the full tech stack.
 - `api-tests`: REST and database tests of Toolshop.
 - `ui-tests`: Selenide tests of Toolshop. Reuses `api-tests` to prepare sessions and data.
 - `grpc-tests`: tests of the OpenTelemetry Demo product catalog. Starts its own containers.
+- `kafka-tests`: tests of the OpenTelemetry Demo accounting service. Starts its own containers.
 
 ## Commands
 
@@ -17,13 +18,15 @@ Use `mvnw.cmd` instead of `./mvnw` on Windows.
 - One class: `./mvnw -pl api-tests -am verify -Denv=local -Dtest=CheckoutTests -Dsurefire.failIfNoSpecifiedTests=false`
 - Everything: `./mvnw clean verify -Denv=local -Dselenide.headless=true`
 
-API and UI tests with `-Denv=local` need a running Toolshop stand. The gRPC module needs only Docker.
+API and UI tests with `-Denv=local` need a running Toolshop stand. The gRPC and Kafka modules need only Docker.
 
 ## Architecture
 
 - REST: test -> `ToolshopService` -> client -> raw request. Tests never call clients' raw classes or REST Assured.
   The only exception is `ProductsApiLearningTests`: a layer-free example for comparison, excluded from default runs.
 - gRPC: test -> client -> generated stub. The stub plays the role of the raw layer.
+- Kafka: test -> producer -> topic -> service -> database -> DAO. Results are asynchronous: wait with Awaitility.
+  To prove that a message was skipped, send a valid order after it and wait for that order.
 - Database: SQL lives only in DAO classes.
 - UI: tests call page object methods and never touch Selenide elements. Elements are private fields with `.as("...")`.
 

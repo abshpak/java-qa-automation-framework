@@ -4,9 +4,9 @@
 [![Allure Report](https://img.shields.io/badge/Allure-live%20report-orange)](https://abshpak.github.io/java-qa-automation-framework/)
 **English** | [Русский](README.ru.md)
 
-API, UI, database and gRPC test automation framework
+API, UI, database, gRPC and Kafka test automation framework
 for [Toolshop](https://github.com/testsmith-io/practice-software-testing),
-an open-source demo e-commerce application, and the product catalog service
+an open-source demo e-commerce application, and the product catalog and accounting services
 of the [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo). Every push runs the full suite in
 GitHub Actions against a dockerized
 instance of the shop and publishes an Allure report with a quality gate.
@@ -45,6 +45,7 @@ instance of the shop and publishes an Allure report with a quality gate.
 | API                       | REST Assured 7, Jackson, Lombok                               |
 | UI                        | Selenide 7, Chrome (headless in CI)                           |
 | gRPC                      | grpc-java, Protobuf, PostgreSQL                               |
+| Kafka                     | kafka-clients, Protobuf, Awaitility, PostgreSQL               |
 | Database                  | Spring JDBC (`JdbcTemplate`), MariaDB                         |
 | Test doubles & containers | WireMock, Testcontainers                                      |
 | Configuration             | Owner (per-environment properties, overridable with `-D`)     |
@@ -73,29 +74,37 @@ flowchart LR
     D --> DB[(MariaDB)]
     GT[gRPC tests] --> GC[gRPC client]
     GC --> CS[(Product catalog service)]
+        KT[Kafka tests] --> KP[Kafka producer]
+    KP --> K[(Kafka topic)]
+    K --> AS[Accounting service]
+    AS --> KDB[(PostgreSQL)]
+    KT --> KD[DAO]
+    KD --> KDB
     GT --> GD[DAO]
     GD --> PG[(PostgreSQL)]
 ```
 
-| Module       | Contents                                                                                               |
-|--------------|--------------------------------------------------------------------------------------------------------|
-| `core`       | Configuration, JSON helpers, secret masking, shared test tags and features                             |
-| `api-tests`  | API clients, DTOs, database access, API / component / DAO tests                                        |
-| `grpc-tests` | gRPC client generated from `.proto`, tests of the OpenTelemetry Demo product catalog in Testcontainers |
-| `ui-tests`   | Page objects, components, browser session helpers, UI tests                                            |
+| Module        | Contents                                                                                               |
+|---------------|--------------------------------------------------------------------------------------------------------|
+| `core`        | Configuration, JSON helpers, secret masking, shared test tags and features                             |
+| `api-tests`   | API clients, DTOs, database access, API / component / DAO tests                                        |
+| `grpc-tests`  | gRPC client generated from `.proto`, tests of the OpenTelemetry Demo product catalog in Testcontainers |
+| `kafka-tests` | Kafka producer and DAO, tests of the OpenTelemetry Demo accounting service in Testcontainers           |
+| `ui-tests`    | Page objects, components, browser session helpers, UI tests                                            |
 
 ## What is covered
 
-| Feature                                           | API | UI | Other            |
-|---------------------------------------------------|-----|----|------------------|
-| Authentication                                    | 4   | 4  |                  |
-| Brands (CRUD, roles, conflicts, validation)       | 19  |    |                  |
-| Product catalog, search, sorting and filters      | 14  | 3  |                  |
-| Cart                                              |     | 1  |                  |
-| Checkout, invoice totals and invoice PDF download | 3   |    |                  |
-| API client behaviour (errors, timeouts)           |     |    | 5 WireMock       |
-| Database access                                   |     |    | 3 Testcontainers |
-| gRPC product catalog (OpenTelemetry Demo)         |     |    | 11 gRPC          |
+| Feature                                             | API | UI | Other            |
+|-----------------------------------------------------|-----|----|------------------|
+| Authentication                                      | 4   | 4  |                  |
+| Brands (CRUD, roles, conflicts, validation)         | 19  |    |                  |
+| Product catalog, search, sorting and filters        | 14  | 3  |                  |
+| Cart                                                |     | 1  |                  |
+| Checkout, invoice totals and invoice PDF download   | 3   |    |                  |
+| API client behaviour (errors, timeouts)             |     |    | 5 WireMock       |
+| Database access                                     |     |    | 3 Testcontainers |
+| gRPC product catalog (OpenTelemetry Demo)           |     |    | 11 gRPC          |
+| Order accounting through Kafka (OpenTelemetry Demo) |     |    | 5 Kafka          |
 
 Plus 8 unit tests for the `core` module. A smoke subset (`@Tag("smoke")`) checks that the environment is alive.
 

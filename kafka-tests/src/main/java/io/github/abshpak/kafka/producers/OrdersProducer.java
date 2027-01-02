@@ -36,6 +36,14 @@ public class OrdersProducer implements AutoCloseable {
         send(order.getOrderId(), order.toByteArray());
     }
 
+    /**
+     * Sends bytes as they are, without the contract, to check how the service handles broken messages.
+     */
+    @Step("[kafka] Отправить битое сообщение")
+    public void sendBrokenMessage(@Param(mode = HIDDEN) byte[] message) {
+        send(null, message);
+    }
+
     @Override
     public void close() {
         producer.close();

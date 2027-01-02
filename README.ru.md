@@ -5,9 +5,10 @@
 
 [English](README.md) | **Русский**
 
-Фреймворк автотестов API, UI, базы данных и gRPC
+Фреймворк автотестов API, UI, базы данных, gRPC и Kafka
 для [Toolshop](https://github.com/testsmith-io/practice-software-testing), открытого демо-интернет-магазина,
-и сервиса каталога товаров из [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo). На каждый push
+и сервисов каталога товаров и учета заказов
+из [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo). На каждый push
 полный набор тестов запускается в GitHub Actions против магазина,
 развернутого в Docker, а отчет Allure с quality gate публикуется на GitHub Pages.
 
@@ -44,6 +45,7 @@
 | API                   | REST Assured 7, Jackson, Lombok                             |
 | UI                    | Selenide 7, Chrome (headless в CI)                          |
 | gRPC                  | grpc-java, Protobuf, PostgreSQL                             |
+| Kafka                 | kafka-clients, Protobuf, Awaitility, PostgreSQL             |
 | База данных           | Spring JDBC (`JdbcTemplate`), MariaDB                       |
 | Заглушки и контейнеры | WireMock, Testcontainers                                    |
 | Конфигурация          | Owner (настройки по окружениям, переопределение через `-D`) |
@@ -72,16 +74,23 @@ flowchart LR
     D --> DB[(MariaDB)]
     GT[gRPC-тесты] --> GC[gRPC-клиент]
     GC --> CS[(Сервис каталога товаров)]
+    KT[Kafka-тесты] --> KP[Kafka-продюсер]
+    KP --> K[(Топик Kafka)]
+    K --> AS[Сервис учета заказов]
+    AS --> KDB[(PostgreSQL)]
+    KT --> KD[DAO]
+    KD --> KDB
     GT --> GD[DAO]
     GD --> PG[(PostgreSQL)]
 ```
 
-| Модуль       | Что внутри                                                                          |
-|--------------|-------------------------------------------------------------------------------------|
-| `core`       | Конфигурация, работа с JSON, маскирование секретов, общие теги и фичи               |
-| `api-tests`  | API-клиенты, DTO, доступ к БД, API-, компонентные и DAO-тесты                       |
-| `grpc-tests` | gRPC-клиент из `.proto`, тесты каталога товаров OpenTelemetry Demo в Testcontainers |
-| `ui-tests`   | Page Object'ы, компоненты, помощники для сессии браузера, UI-тесты                  |
+| Модуль        | Что внутри                                                                            |
+|---------------|---------------------------------------------------------------------------------------|
+| `core`        | Конфигурация, работа с JSON, маскирование секретов, общие теги и фичи                 |
+| `api-tests`   | API-клиенты, DTO, доступ к БД, API-, компонентные и DAO-тесты                         |
+| `grpc-tests`  | gRPC-клиент из `.proto`, тесты каталога товаров OpenTelemetry Demo в Testcontainers   |
+| `kafka-tests` | Kafka-продюсер и DAO, тесты сервиса учета заказов OpenTelemetry Demo в Testcontainers |
+| `ui-tests`    | Page Object'ы, компоненты, помощники для сессии браузера, UI-тесты                    |
 
 ## Что покрыто
 
@@ -95,6 +104,7 @@ flowchart LR
 | Поведение API-клиента (ошибки, таймауты)              |     |    | 5 WireMock       |
 | Доступ к базе данных                                  |     |    | 3 Testcontainers |
 | Каталог товаров по gRPC (OpenTelemetry Demo)          |     |    | 11 gRPC          |
+| Учет заказов через Kafka (OpenTelemetry Demo)         |     |    | 5 Kafka          |
 
 Плюс 8 unit-тестов модуля `core`. Набор smoke (`@Tag("smoke")`) проверяет, что окружение живо.
 

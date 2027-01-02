@@ -1,4 +1,4 @@
-# Allure 3 settings for the combined CI report (API + gRPC + UI).
+# Allure 3 settings for the combined CI report (API + gRPC + Kafka + UI).
 # Same grouping as the root allurerc.yml, plus the quality gate.
 plugins:
   awesome:
@@ -11,6 +11,6 @@ qualityGate:
     - id: release
       # No failed or broken tests
       maxFailures: 0
-      # API (48) + gRPC (11) + UI (8). Fewer means tests were skipped, filtered out or not discovered.
+      # API (48) + gRPC (11) + Kafka (5) + UI (8). Fewer means tests were skipped, filtered out or not discovered.
       # Raise this number whenever tests are added.
-      minTestsCount: 67
+      minTestsCount: 72

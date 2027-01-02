@@ -1,6 +1,7 @@
 package io.github.abshpak.kafka.orders;
 
 import io.github.abshpak.kafka.containers.AccountingStand;
+import io.github.abshpak.kafka.data.BrokenMessageData;
 import io.github.abshpak.kafka.db.AccountingDao;
 import io.github.abshpak.kafka.producers.OrdersProducer;
 import io.github.abshpak.kafka.steps.AccountingSteps;
@@ -10,16 +11,15 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import static io.github.abshpak.core.testing.Features.KAFKA_ORDERS;
 import static io.github.abshpak.core.testing.Tags.KAFKA;
 import static io.github.abshpak.kafka.containers.AccountingStand.ORDERS_TOPIC;
-import static io.github.abshpak.kafka.data.OrderTestData.expectedItemsOf;
-import static io.github.abshpak.kafka.data.OrderTestData.expectedShippingOf;
 import static io.github.abshpak.kafka.data.OrderTestData.newOrder;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 @Tag(KAFKA)
 @Testcontainers
@@ -30,14 +30,12 @@ class OrdersAccountingTests {
     private static final AccountingStand STAND = new AccountingStand();
 
     private static OrdersProducer ordersProducer;
-    private static AccountingDao accountingDao;
     private static AccountingSteps accountingSteps;
 
     @BeforeAll
     static void connectToStand() {
         ordersProducer = new OrdersProducer(STAND.bootstrapServers(), ORDERS_TOPIC);
-        accountingDao = new AccountingDao(STAND.jdbcTemplate());
-        accountingSteps = new AccountingSteps(accountingDao);
+        accountingSteps = new AccountingSteps(new AccountingDao(STAND.jdbcTemplate()));
     }
 
     @AfterAll
@@ -56,11 +54,41 @@ class OrdersAccountingTests {
         accountingSteps.awaitOrderStored(order.getOrderId());
 
         // Assert
-        var actualItems = accountingDao.findItems(order.getOrderId());
-        var actualShipping = accountingDao.findShipping(order.getOrderId());
-        assertSoftly(softly -> {
-            softly.assertThat(actualItems).containsExactlyInAnyOrderElementsOf(expectedItemsOf(order));
-            softly.assertThat(actualShipping).contains(expectedShippingOf(order));
-        });
+        accountingSteps.shouldBeStoredExactlyAs(order);
+    }
+
+
+    @Test
+    @DisplayName("Повторно полученный заказ не меняет запись в базе")
+    void shouldKeepSingleOrderWhenMessageReceivedTwice() {
+        // Arrange
+        var order = newOrder();
+        var nextOrder = newOrder();
+        ordersProducer.sendOrder(order);
+
+        // Act
+        ordersProducer.sendOrder(order);
+        // Messages are read in order: when the next order is stored, the duplicate has been processed
+        ordersProducer.sendOrder(nextOrder);
+        accountingSteps.awaitOrderStored(nextOrder.getOrderId());
+
+        // Assert
+        accountingSteps.shouldBeStoredExactlyAs(order);
+    }
+
+    @ParameterizedTest(name = "({0})")
+    @EnumSource
+    @DisplayName("Битое сообщение не останавливает обработку следующего заказа")
+    void shouldStoreNextOrderWhenBrokenMessageReceived(BrokenMessageData brokenMessage) {
+        // Arrange
+        var nextOrder = newOrder();
+
+        // Act
+        ordersProducer.sendBrokenMessage(brokenMessage.getMessage());
+        ordersProducer.sendOrder(nextOrder);
+        accountingSteps.awaitOrderStored(nextOrder.getOrderId());
+
+        // Assert
+        accountingSteps.shouldBeStoredExactlyAs(nextOrder);
     }
 }
