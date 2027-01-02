@@ -7,6 +7,7 @@ import io.qameta.allure.Feature;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
 
 import static io.github.abshpak.api.data.CheckoutTestData.CITY_REQUIRED_MESSAGE;
 import static io.github.abshpak.api.data.CheckoutTestData.invoiceFor;
@@ -14,10 +15,12 @@ import static io.github.abshpak.api.data.CheckoutTestData.orderOf;
 import static io.github.abshpak.api.data.CheckoutTestData.productQuantities;
 import static io.github.abshpak.api.data.CheckoutTestData.totalOf;
 import static io.github.abshpak.core.testing.Features.CHECKOUT;
+import static io.github.abshpak.core.testing.Locks.ORDERS_DATA;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 @Feature(CHECKOUT)
+@ResourceLock(ORDERS_DATA)
 class CheckoutTests extends BaseApiTest {
 
     private final CartSteps cartSteps = new CartSteps(toolshop);

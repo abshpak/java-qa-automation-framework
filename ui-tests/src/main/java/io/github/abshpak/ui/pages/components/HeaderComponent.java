@@ -63,8 +63,7 @@ public class HeaderComponent {
         cartLink.shouldNot(exist);
         return this;
     }
-
-
+    
     /**
      * On narrow screens the header links are hidden behind the menu button.
      */

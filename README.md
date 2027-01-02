@@ -30,6 +30,8 @@ instance of the shop and publishes an Allure report with a quality gate.
   Selenide inputs use sensitive values, and DTOs exclude secrets from `toString()`.
 - **Stable waits, no sleeps.** Changing values are checked with expected-state conditions; the search waits for its own
   "results ready" marker; money is compared as `BigDecimal`.
+- **Parallel execution.** API and UI test classes run in parallel; classes that share data are separated
+  with `@ResourceLock`, and phone emulation runs alone with `@Isolated`.
 - **Isolated component tests.** The API client is tested against WireMock (embedded and in Docker),
   the DAO layer against a disposable MariaDB in Testcontainers.
 - **Reproducible CI.** The stand is pinned to an exact commit and image digests; an arm64-only image runs under QEMU.

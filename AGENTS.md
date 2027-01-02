@@ -42,6 +42,7 @@ API and UI tests with `-Denv=local` need a running Toolshop stand. The gRPC and 
 - `@DisplayName` and `@Step` texts are in Russian, without the letter "ё".
 - Same actions with different data: one parameterized test. Different actions: separate tests, no `if` inside a test.
 - Every test cleans up the data it creates, also when it fails.
+- API and UI test classes run in parallel. If classes share data, add `@ResourceLock` with a name from `Locks`.
 - Compare money with `isEqualByComparingTo`, never with `double`.
 
 ## Never

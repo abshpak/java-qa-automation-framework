@@ -3,6 +3,7 @@ package io.github.abshpak.ui;
 import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.parallel.Isolated;
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.chrome.ChromeOptions;
 
@@ -11,6 +12,7 @@ import java.util.Map;
 /**
  * Base class for tests of the mobile layout: Chrome emulates a phone.
  */
+@Isolated("Phone emulation is set in the Selenide configuration shared by all tests")
 public abstract class BaseMobileUiTest extends BaseUiTest {
 
     private static final String MOBILE_EMULATION = "mobileEmulation";

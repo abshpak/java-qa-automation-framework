@@ -28,7 +28,6 @@ public class HomePage extends BasePage {
     private static final String SEARCH_SUBMIT = "[data-test='search-submit']";
     // rendered only after the search results replace the catalog
     private static final String SEARCH_COMPLETED = "[data-test='search_completed']";
-    // Toolshop uses data-test="filters" for both the button and the panel
     // Toolshop uses data-test="filters" for both the button and the panel, only the button toggles something
     private static final String FILTERS_TOGGLE = "[data-test='filters'][data-bs-toggle='collapse']";
     private static final String FILTERS = "#filters";

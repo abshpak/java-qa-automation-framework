@@ -11,10 +11,12 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.parallel.ResourceLock;
 
 import static io.github.abshpak.api.data.CheckoutTestData.FOREIGN_INVOICE_PDF_DEFECT;
 import static io.github.abshpak.api.data.CheckoutTestData.pdfSignature;
 import static io.github.abshpak.core.testing.Features.CHECKOUT;
+import static io.github.abshpak.core.testing.Locks.ORDERS_DATA;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
@@ -26,6 +28,7 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
         matches = Environments.LOCAL,
         disabledReason = "Создает заказы и ждет фоновую задачу стенда: только локальный стенд, -Denv=local")
 @Feature(CHECKOUT)
+@ResourceLock(ORDERS_DATA)
 class InvoiceDocumentTests extends BaseApiTest {
 
     private final CartSteps cartSteps = new CartSteps(toolshop);

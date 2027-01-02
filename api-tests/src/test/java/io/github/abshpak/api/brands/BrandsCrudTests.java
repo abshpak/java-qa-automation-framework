@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
 
 import static io.github.abshpak.api.data.BrandsTestData.SLUG_TAKEN_MESSAGE;
 import static io.github.abshpak.api.data.BrandsTestData.brandWithSlug;
@@ -16,10 +17,12 @@ import static io.github.abshpak.api.data.ErrorsTestData.FORBIDDEN;
 import static io.github.abshpak.api.data.ErrorsTestData.NOT_FOUND;
 import static io.github.abshpak.api.data.ErrorsTestData.UNAUTHORIZED;
 import static io.github.abshpak.core.testing.Features.BRANDS;
+import static io.github.abshpak.core.testing.Locks.BRANDS_DATA;
 import static io.github.abshpak.core.testing.Tags.SMOKE;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature(BRANDS)
+@ResourceLock(BRANDS_DATA)
 class BrandsCrudTests extends BaseApiTest {
 
     private BrandSteps brandSteps;

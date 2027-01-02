@@ -8,6 +8,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -19,9 +20,11 @@ import static io.github.abshpak.api.data.BrandsTestData.brandWithSlug;
 import static io.github.abshpak.api.data.BrandsTestData.nameOfLength;
 import static io.github.abshpak.api.data.BrandsTestData.slugOfLength;
 import static io.github.abshpak.core.testing.Features.BRANDS;
+import static io.github.abshpak.core.testing.Locks.BRANDS_DATA;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature(BRANDS)
+@ResourceLock(BRANDS_DATA)
 class BrandsValidationTests extends BaseApiTest {
 
     private BrandSteps brandSteps;
