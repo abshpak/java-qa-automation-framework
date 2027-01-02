@@ -13,6 +13,8 @@ public interface ContainersConfig extends Config {
     String WIREMOCK_IMAGE_KEY = "containers.wiremock.image";
     String POSTGRES_IMAGE_KEY = "containers.postgres.image";
     String PRODUCT_CATALOG_IMAGE_KEY = "containers.product-catalog.image";
+    String KAFKA_IMAGE_KEY = "containers.kafka.image";
+    String ACCOUNTING_IMAGE_KEY = "containers.accounting.image";
 
     @Key(MARIADB_IMAGE_KEY)
     String mariadbImage();
@@ -25,4 +27,10 @@ public interface ContainersConfig extends Config {
 
     @Key(PRODUCT_CATALOG_IMAGE_KEY)
     String productCatalogImage();
+
+    @Key(KAFKA_IMAGE_KEY)
+    String kafkaImage();
+
+    @Key(ACCOUNTING_IMAGE_KEY)
+    String accountingImage();
 }

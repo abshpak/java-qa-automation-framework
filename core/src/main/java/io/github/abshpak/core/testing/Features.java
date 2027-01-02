@@ -11,6 +11,7 @@ public final class Features {
     public static final String CART = "Корзина";
     public static final String CHECKOUT = "Оформление заказа";
     public static final String GRPC_CATALOG = "Каталог товаров, gRPC";
+    public static final String KAFKA_ORDERS = "Учет заказов, Kafka";
 
     private Features() {
     }
