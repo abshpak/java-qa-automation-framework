@@ -149,11 +149,12 @@ for example `-Dapi.base.url=...`. The credentials in the config files are the pu
 
 ## CI pipeline
 
-On every push and pull request, [GitHub Actions](.github/workflows/tests.yml):
+On every push and pull request, and every Monday, [GitHub Actions](.github/workflows/tests.yml):
 
 1. checks out the framework and the Toolshop stand at a pinned commit, with images pinned by digest;
 2. starts the stand in Docker, seeds the database and waits until the API and the UI respond;
-3. runs all modules with Chrome in headless mode, passing credentials from repository secrets;
+3. runs the smoke tests and, if they pass, all modules with Chrome in headless mode, passing credentials from
+   repository secrets;
 4. merges the Allure results of all modules and checks the quality gate;
 5. publishes the report to GitHub Pages from `main`, also when tests fail, because that is when it is needed most.
 

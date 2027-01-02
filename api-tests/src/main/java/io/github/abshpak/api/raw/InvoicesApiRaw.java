@@ -55,7 +55,6 @@ public class InvoicesApiRaw {
                 .get(INVOICE_PDF_PATH, invoiceNumber);
     }
 
-
     @Step("[api] Отправить запрос GET " + INVOICES_SEARCH_PATH + "?q={query}")
     public Response searchInvoicesRequest(String query) {
         return given()

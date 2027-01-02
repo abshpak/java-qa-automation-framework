@@ -44,7 +44,6 @@ public class HeaderComponent {
         return this;
     }
 
-
     @Step("[ui] Открыть корзину из шапки")
     public CheckoutPage openCart() {
         cartLink.click();

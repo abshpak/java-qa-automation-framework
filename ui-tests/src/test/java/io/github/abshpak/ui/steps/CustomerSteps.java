@@ -19,7 +19,6 @@ public class CustomerSteps {
         return profile.getFirstName() + " " + profile.getLastName();
     }
 
-
     @Step("Найти счет {invoiceNumber} через API")
     public InvoiceDto getInvoice(LoginRequestDto credentials, String invoiceNumber) {
         var token = toolshop.users().login(credentials).getAccessToken();
