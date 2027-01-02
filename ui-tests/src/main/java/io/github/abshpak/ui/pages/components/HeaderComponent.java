@@ -1,10 +1,12 @@
 package io.github.abshpak.ui.pages.components;
 
 import com.codeborne.selenide.SelenideElement;
+import io.github.abshpak.ui.pages.CheckoutPage;
 import io.github.abshpak.ui.pages.LoginPage;
 import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.exactText;
+import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Selenide.$;
 import static io.github.abshpak.ui.support.UiConditions.NON_BLANK_TEXT;
 
@@ -16,10 +18,12 @@ public class HeaderComponent {
     private static final String SIGN_IN = "[data-test='nav-sign-in']";
     private static final String USER_MENU = "[data-test='nav-menu']";
     private static final String CART_QUANTITY = "[data-test='cart-quantity']";
+    private static final String CART = "[data-test='nav-cart']";
 
     private final SelenideElement signInLink = $(SIGN_IN).as("Ссылка \"Sign in\" в шапке");
     private final SelenideElement userMenu = $(USER_MENU).as("Меню пользователя в шапке");
     private final SelenideElement cartQuantity = $(CART_QUANTITY).as("Счетчик товаров в корзине (шапка)");
+    private final SelenideElement cartLink = $(CART).as("Ссылка на корзину в шапке");
 
     @Step("[ui] Нажать \"Sign in\" в шапке")
     public LoginPage signIn() {
@@ -37,6 +41,20 @@ public class HeaderComponent {
     @Step("[ui] Проверить, что в корзине {expected} шт.")
     public HeaderComponent shouldHaveCartQuantity(int expected) {
         cartQuantity.shouldHave(exactText(String.valueOf(expected)));
+        return this;
+    }
+
+
+    @Step("[ui] Открыть корзину из шапки")
+    public CheckoutPage openCart() {
+        cartLink.click();
+        return new CheckoutPage();
+    }
+
+    // Toolshop removes the whole cart link when the cart is empty
+    @Step("[ui] Проверить, что корзина пуста")
+    public HeaderComponent shouldHaveEmptyCart() {
+        cartLink.shouldNot(exist);
         return this;
     }
 }

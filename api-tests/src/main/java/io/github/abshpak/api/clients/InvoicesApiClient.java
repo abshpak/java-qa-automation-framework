@@ -4,6 +4,7 @@ import io.github.abshpak.api.dto.InvoiceDocumentStatusDto;
 import io.github.abshpak.api.dto.InvoiceDto;
 import io.github.abshpak.api.dto.InvoiceErrorsDto;
 import io.github.abshpak.api.dto.InvoiceRequestDto;
+import io.github.abshpak.api.dto.InvoicesPageDto;
 import io.github.abshpak.api.raw.InvoicesApiRaw;
 import io.qameta.allure.Step;
 import lombok.RequiredArgsConstructor;
@@ -45,6 +46,22 @@ public class InvoicesApiClient {
                 .statusCode(OK.value())
                 .extract()
                 .as(InvoiceDto.class);
+    }
+
+    /**
+     * Finds an invoice by the number shown to the customer (INV-...).
+     */
+    @Step("[api] Найти счет по номеру {invoiceNumber}")
+    public InvoiceDto getInvoiceByNumber(String invoiceNumber) {
+        return raw.searchInvoicesRequest(invoiceNumber)
+                .then()
+                .statusCode(OK.value())
+                .extract()
+                .as(InvoicesPageDto.class)
+                .getData().stream()
+                .filter(invoice -> invoiceNumber.equals(invoice.getInvoiceNumber()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("No invoice with number " + invoiceNumber));
     }
 
     /**

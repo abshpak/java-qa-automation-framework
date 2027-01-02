@@ -100,7 +100,7 @@ flowchart LR
 | Brands (CRUD, roles, conflicts, validation)         | 19  |    |                  |
 | Product catalog, search, sorting and filters        | 14  | 3  |                  |
 | Cart                                                |     | 1  |                  |
-| Checkout, invoice totals and invoice PDF download   | 3   |    |                  |
+| Checkout, invoice totals and invoice PDF download   | 3   | 1  |                  |
 | API client behaviour (errors, timeouts)             |     |    | 5 WireMock       |
 | Database access                                     |     |    | 3 Testcontainers |
 | gRPC product catalog (OpenTelemetry Demo)           |     |    | 11 gRPC          |

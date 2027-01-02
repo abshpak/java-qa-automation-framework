@@ -17,4 +17,5 @@ public class InvoiceLineDto {
     @JsonProperty("product_id")
     private String productId;
     private Integer quantity;
+    private ProductDto product;
 }
